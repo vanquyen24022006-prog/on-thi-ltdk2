@@ -1,87 +1,10 @@
-<!DOCTYPE html>
-<html lang="vi" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ôn Thi LTDKTD2 - EPU (218 Câu)</title>
-
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
-
-  <!-- KaTeX CDN -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
-
-  <style>
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    }
-    .katex-display {
-      overflow-x: auto;
-      overflow-y: hidden;
-      padding: 0.25rem 0;
-    }
-    .katex {
-      font-size: 1.04em;
-    }
-    /* Custom scrollbar for navigator */
-    .custom-scroll::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    .custom-scroll::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: rgba(100, 116, 139, 0.35);
-      border-radius: 9999px;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb:hover {
-      background: rgba(100, 116, 139, 0.6);
-    }
-  </style>
-</head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
-
-  <!-- ==================== HEADER & STATS ==================== -->
-  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <!-- Brand / Title -->
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-md shadow-indigo-500/20">
-            ĐK2
-          </div>
-          <div>
-            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
-              Ôn Thi LTDKTD2 - EPU (218 Câu)
-            </h1>
-            <p class="text-xs text-slate-500 dark:text-slate-400">
-              Lý thuyết Điều khiển Tự động 2 • Đại học Điện Lực
-            </p>
-          </div>
-        </div>
-
+<!-- ... existing code ... -->
         <!-- Header Actions -->
         <div class="flex items-center gap-2">
+          <button id="btn-open-settings" type="button" title="Cài đặt, sửa câu hỏi & tải ảnh"
+            class="px-3 py-2 rounded-xl border border-indigo-200 dark:border-indigo-800/60 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+            <span>⚙️</span><span class="hidden sm:inline">Cài đặt</span>
+          </button>
           <button id="btn-darkmode" type="button" title="Chuyển chế độ Sáng / Tối"
             class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
             <span id="icon-theme">🌙</span>
@@ -98,305 +21,20 @@
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm mb-1.5">
           <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span class="font-semibold text-slate-700 dark:text-slate-300">
-              Đã làm: <span id="stat-done" class="text-indigo-600 dark:text-indigo-400 font-bold">0</span>/218
+              Đã làm: <span id="stat-done" class="text-indigo-600 dark:text-indigo-400 font-bold">0</span>/<span id="stat-total">218</span>
             </span>
-            <span class="font-semibold text-slate-700 dark:text-slate-300">
-              Đúng: <span id="stat-correct" class="text-emerald-600 dark:text-emerald-400 font-bold">0</span>
-            </span>
-            <span class="font-semibold text-slate-700 dark:text-slate-300">
-              Chính xác: <span id="stat-acc" class="text-sky-600 dark:text-sky-400 font-bold">0%</span>
-            </span>
-            <span class="font-semibold text-slate-700 dark:text-slate-300">
-              Đánh dấu: <span id="stat-bookmarks" class="text-amber-600 dark:text-amber-400 font-bold">0</span>
-            </span>
-          </div>
-          <span id="stat-percent-text" class="text-xs font-bold text-slate-500 dark:text-slate-400">0% hoàn thành</span>
-        </div>
-        <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-          <div id="stat-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full transition-all duration-300" style="width: 0%"></div>
-        </div>
-      </div>
-
-      <!-- Navigation Tabs -->
-      <nav class="mt-3 flex items-center gap-1.5 overflow-x-auto pb-1 custom-scroll" aria-label="Chế độ học tập">
-        <button data-tab="practice" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
-          🎯 Ôn tập từng câu
-        </button>
-        <button data-tab="exam" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
-          ⏱️ Thi thử (Mock Exam)
-        </button>
-        <button data-tab="bank" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
-          📚 Ngân hàng 218 câu
-        </button>
+<!-- ... existing code ... -->
         <button data-tab="mistakes" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5">
           🔄 Ôn câu làm sai
           <span id="badge-mistakes" class="px-1.5 py-0.5 text-[11px] rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/60 dark:text-rose-300 font-bold">0</span>
         </button>
+        <button data-tab="settings" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5">
+          ⚙️ Cài đặt & Sửa đề
+        </button>
       </nav>
     </div>
   </header>
-
-  <!-- ==================== MAIN CONTENT ==================== -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5">
-
-    <!-- ========== TAB 1: PRACTICE MODE ========== -->
-    <section id="tab-practice" class="tab-panel">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <!-- Left: Question Card -->
-        <div class="lg:col-span-8 space-y-4">
-          <!-- Practice Controls -->
-          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
-            <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm">
-              <label class="inline-flex items-center gap-2 cursor-pointer select-none">
-                <input id="chk-shuffle-q" type="checkbox" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300 dark:border-slate-600" />
-                <span class="font-medium text-slate-700 dark:text-slate-300">Trộn câu hỏi</span>
-              </label>
-              <label class="inline-flex items-center gap-2 cursor-pointer select-none">
-                <input id="chk-shuffle-opt" type="checkbox" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300 dark:border-slate-600" />
-                <span class="font-medium text-slate-700 dark:text-slate-300">Trộn đáp án</span>
-              </label>
-            </div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">
-              Phím tắt: <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono">→</kbd> chuyển câu • <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono">A-E</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono">1-5</kbd> chọn
-            </div>
-          </div>
-
-          <!-- Question Display Card -->
-          <div id="practice-card" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
-            <!-- Populated by JS -->
-          </div>
-
-          <!-- Action Buttons -->
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <button id="btn-prev-q" type="button"
-              class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm transition flex items-center gap-2">
-              ← Câu trước
-            </button>
-            <div class="flex items-center gap-2">
-              <button id="btn-bookmark-q" type="button"
-                class="px-4 py-2.5 rounded-xl border border-amber-200 dark:border-amber-800/60 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/50 text-amber-700 dark:text-amber-300 font-semibold text-sm transition">
-                ⭐ Đánh dấu
-              </button>
-              <button id="btn-reveal-q" type="button"
-                class="px-4 py-2.5 rounded-xl border border-indigo-200 dark:border-indigo-800/60 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 font-semibold text-sm transition">
-                👁️ Xem đáp án
-              </button>
-            </div>
-            <button id="btn-next-q" type="button"
-              class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition flex items-center gap-2">
-              Câu tiếp →
-            </button>
-          </div>
-        </div>
-
-        <!-- Right: Question Navigator (218 questions) -->
-        <aside class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
-          <div class="flex items-center justify-between mb-3">
-            <h2 class="font-bold text-sm text-slate-800 dark:text-slate-100">Bản đồ 218 câu hỏi</h2>
-            <span id="nav-pos-label" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">1 / 218</span>
-          </div>
-          <!-- Legend -->
-          <div class="flex flex-wrap gap-2 text-[11px] mb-3 text-slate-600 dark:text-slate-400">
-            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-500"></span>Đúng</span>
-            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-rose-500"></span>Sai</span>
-            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-indigo-600"></span>Đang xem</span>
-            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded border-2 border-amber-400"></span>Đánh dấu</span>
-          </div>
-          <!-- Grid -->
-          <div id="practice-navigator" class="grid grid-cols-7 sm:grid-cols-9 lg:grid-cols-7 gap-1.5 max-h-[420px] overflow-y-auto pr-1 custom-scroll">
-            <!-- Populated by JS -->
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ========== TAB 2: MOCK EXAM MODE ========== -->
-    <section id="tab-exam" class="tab-panel hidden">
-      <!-- Exam Config View -->
-      <div id="exam-config" class="max-w-2xl mx-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
-        <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mb-1">Thiết lập bài Thi thử</h2>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">Chọn cấu trúc đề thi và thời gian làm bài giống thi máy tại EPU.</p>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
-          <div>
-            <label for="exam-count" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Số lượng câu hỏi</label>
-            <select id="exam-count" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="20">20 câu (Luyện nhanh)</option>
-              <option value="40" selected>40 câu (Chuẩn đề thi)</option>
-              <option value="50">50 câu (Nâng cao)</option>
-              <option value="60">60 câu (Tổng ôn)</option>
-              <option value="218">218 câu (Toàn bộ ngân hàng)</option>
-            </select>
-          </div>
-          <div>
-            <label for="exam-time" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Thời gian làm bài</label>
-            <select id="exam-time" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="15">15 phút</option>
-              <option value="30">30 phút</option>
-              <option value="45" selected>45 phút</option>
-              <option value="60">60 phút</option>
-              <option value="90">90 phút</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap gap-5 mb-6 text-sm">
-          <label class="inline-flex items-center gap-2 cursor-pointer">
-            <input id="exam-shuffle-q" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
-            <span class="font-medium text-slate-700 dark:text-slate-300">Trộn thứ tự câu hỏi</span>
-          </label>
-          <label class="inline-flex items-center gap-2 cursor-pointer">
-            <input id="exam-shuffle-opt" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
-            <span class="font-medium text-slate-700 dark:text-slate-300">Trộn thứ tự đáp án</span>
-          </label>
-        </div>
-
-        <button id="btn-start-exam" type="button"
-          class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm sm:text-base shadow-md shadow-indigo-500/20 transition">
-          🚀 Bắt đầu làm bài thi
-        </button>
-      </div>
-
-      <!-- Exam Active View -->
-      <div id="exam-active" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <div class="lg:col-span-8 space-y-4">
-          <!-- Timer Bar -->
-          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
-            <div class="flex items-center gap-3">
-              <span class="text-sm font-semibold text-slate-600 dark:text-slate-400">Thời gian còn lại:</span>
-              <span id="exam-timer" class="px-3 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-mono font-extrabold text-base">45:00</span>
-            </div>
-            <button id="btn-submit-exam" type="button"
-              class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
-              Nộp bài thi
-            </button>
-          </div>
-
-          <!-- Exam Question Card -->
-          <div id="exam-question-card" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
-            <!-- Populated by JS -->
-          </div>
-
-          <!-- Exam Nav Buttons -->
-          <div class="flex items-center justify-between gap-3">
-            <button id="btn-exam-prev" type="button" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm transition">
-              ← Câu trước
-            </button>
-            <button id="btn-exam-next" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition">
-              Câu tiếp →
-            </button>
-          </div>
-        </div>
-
-        <!-- Exam Navigator -->
-        <aside class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="font-bold text-sm">Danh sách câu trong đề</h3>
-            <span id="exam-answered-count" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">0 / 40</span>
-          </div>
-          <div id="exam-navigator" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-1.5 max-h-[420px] overflow-y-auto pr-1 custom-scroll"></div>
-        </aside>
-      </div>
-
-      <!-- Exam Result View -->
-      <div id="exam-result" class="hidden space-y-5">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm text-center">
-          <p class="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Kết quả thi thử</p>
-          <div id="exam-score-10" class="text-5xl font-extrabold text-indigo-600 dark:text-indigo-400 my-2">0.00</div>
-          <p class="text-sm text-slate-600 dark:text-slate-300 mb-4">Thang điểm 10</p>
-
-          <div class="flex flex-wrap justify-center gap-4 text-sm mb-6">
-            <span class="px-3.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-bold">
-              Đúng: <span id="res-correct">0</span>
-            </span>
-            <span class="px-3.5 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 font-bold">
-              Sai: <span id="res-wrong">0</span>
-            </span>
-            <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold">
-              Chưa làm: <span id="res-unanswered">0</span>
-            </span>
-          </div>
-
-          <div class="flex flex-wrap justify-center gap-3">
-            <button id="btn-exam-retry" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">
-              Thi đề mới
-            </button>
-          </div>
-        </div>
-
-        <!-- Review Filter -->
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <h3 class="font-bold text-base">Xem lại chi tiết bài làm</h3>
-          <div class="flex items-center gap-1.5">
-            <button data-review-filter="all" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white">Tất cả</button>
-            <button data-review-filter="wrong" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Chỉ câu sai</button>
-            <button data-review-filter="correct" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Chỉ câu đúng</button>
-          </div>
-        </div>
-
-        <div id="exam-review-list" class="space-y-4"></div>
-      </div>
-    </section>
-
-    <!-- ========== TAB 3: STUDY BANK (218 QUESTIONS) ========== -->
-    <section id="tab-bank" class="tab-panel hidden space-y-4">
-      <!-- Search & Filters -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-          <div class="md:col-span-6">
-            <input id="bank-search" type="text" placeholder="🔍 Tìm theo từ khóa hoặc số câu (vd: Jury, PID, 45)..."
-              class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-          <div class="md:col-span-3">
-            <select id="bank-filter" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="all">Tất cả (218 câu)</option>
-              <option value="unanswered">Chưa làm</option>
-              <option value="wrong">Làm sai</option>
-              <option value="bookmarked">Đã đánh dấu ⭐</option>
-              <option value="img">Có hình vẽ / sơ đồ 📊</option>
-            </select>
-          </div>
-          <div class="md:col-span-3 flex items-center justify-end">
-            <label class="inline-flex items-center gap-2 cursor-pointer select-none px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/60">
-              <input id="bank-show-answers" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
-              <span class="text-xs sm:text-sm font-semibold text-indigo-700 dark:text-indigo-300">Hiện tất cả đáp án đúng</span>
-            </label>
-          </div>
-        </div>
-        <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-          <span id="bank-count-label">Hiển thị 218 câu hỏi</span>
-          <span id="bank-page-label">Trang 1 / 11</span>
-        </div>
-      </div>
-
-      <!-- Bank List -->
-      <div id="bank-list" class="space-y-4"></div>
-
-      <!-- Pagination -->
-      <div id="bank-pagination" class="flex flex-wrap items-center justify-center gap-1.5 pt-2"></div>
-    </section>
-
-    <!-- ========== TAB 4: MISTAKES REVIEW ========== -->
-    <section id="tab-mistakes" class="tab-panel hidden">
-      <div id="mistakes-empty" class="hidden max-w-lg mx-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center shadow-sm">
-        <div class="text-4xl mb-3">🎉</div>
-        <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Tuyệt vời! Không có câu làm sai</h2>
-        <p class="text-sm text-slate-500 dark:text-slate-400">
-          Các câu bạn làm sai trong chế độ Ôn tập hoặc Thi thử sẽ tự động được lưu tại đây để bạn luyện lại cho đến khi thuộc lòng.
-        </p>
-      </div>
-
-      <div id="mistakes-container" class="max-w-3xl mx-auto space-y-4">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
-          <div>
-            <h2 class="font-bold text-base text-slate-900 dark:text-white">Luyện lại câu làm sai</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Trả lời đúng sẽ tự động gỡ câu hỏi khỏi danh sách sai.</p>
-          </div>
-          <span id="mistakes-counter" class="px-3 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 font-bold text-sm">0 câu</span>
-        </div>
-
-        <div id="mistakes-card" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm"></div>
-
+<!-- ... existing code ... -->
         <div class="flex items-center justify-between gap-3">
           <button id="btn-mistake-prev" type="button" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm transition">
             ← Câu trước
@@ -408,1308 +46,253 @@
       </div>
     </section>
 
+    <!-- ========== TAB 5: SETTINGS (EDITOR + IMAGE UPLOAD + BACKUP/PUBLISH) ========== -->
+    <section id="tab-settings" class="tab-panel hidden space-y-5">
+      <!-- Sub-tabs inside Settings -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center gap-2">
+          <button data-settings-sub="editor" class="settings-sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white transition">
+            ✏️ Sửa câu hỏi & Tải ảnh
+          </button>
+          <button data-settings-sub="backup" class="settings-sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            💾 Sao lưu & Xuất bản
+          </button>
+        </div>
+        <div class="text-xs text-slate-500 dark:text-slate-400">
+          Bộ nhớ lưu trữ: <span id="storage-engine-label" class="font-bold text-indigo-600 dark:text-indigo-400">IndexedDB</span>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 1: QUESTION EDITOR -->
+      <div id="settings-sub-editor" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left: Question List & Filter -->
+        <aside class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-bold text-sm text-slate-900 dark:text-white">Danh sách câu hỏi</h2>
+            <button id="btn-add-new-question" type="button"
+              class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+              + Thêm câu hỏi mới
+            </button>
+          </div>
+
+          <input id="editor-search" type="text" placeholder="🔍 Tìm số câu hoặc từ khóa..."
+            class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+
+          <div class="flex flex-wrap gap-1.5">
+            <button data-ed-filter="all" class="ed-filter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white">Tất cả</button>
+            <button data-ed-filter="img" class="ed-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">📊 Có / cần ảnh</button>
+            <button data-ed-filter="edited" class="ed-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">✏️ Đã chỉnh sửa</button>
+          </div>
+
+          <div id="editor-list-count" class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Hiển thị 218 câu</div>
+
+          <div id="editor-question-list" class="space-y-1.5 max-h-[540px] overflow-y-auto pr-1 custom-scroll">
+            <!-- Populated by JS -->
+          </div>
+        </aside>
+
+        <!-- Right: Edit Form + Image Upload + Live Preview -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
+            <!-- Editor Header -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+              <div class="flex items-center gap-2">
+                <span id="ed-q-badge" class="px-3 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-extrabold text-sm">Câu 1</span>
+                <span id="ed-status-badge" class="hidden px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300">Đã chỉnh sửa</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="btn-ed-restore-one" type="button"
+                  class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-semibold transition">
+                  ↺ Khôi phục câu này về gốc
+                </button>
+                <button id="btn-ed-delete-custom" type="button"
+                  class="hidden px-3 py-1.5 rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 text-xs font-semibold transition">
+                  🗑️ Xóa câu tự thêm
+                </button>
+                <button id="btn-ed-save" type="button"
+                  class="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                  💾 Lưu thay đổi
+                </button>
+              </div>
+            </div>
+
+            <!-- Question Text + Quick LaTeX Toolbar -->
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="ed-q-text" class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">Nội dung câu hỏi (hỗ trợ LaTeX trong dấu $...$)</label>
+                <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-400 cursor-pointer">
+                  <input id="ed-has-img" type="checkbox" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+                  <span>Đánh dấu câu có sơ đồ/hình vẽ</span>
+                </label>
+              </div>
+
+              <!-- Quick Math Insert Bar -->
+              <div class="flex flex-wrap items-center gap-1.5 p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mr-1">Chèn nhanh:</span>
+                <button type="button" data-latex="$\frac{a}{b}$" class="latex-insert-btn px-2 py-1 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-xs font-mono hover:border-indigo-500">\frac</button>
+                <button type="button" data-latex="$z^{-1}$" class="latex-insert-btn px-2 py-1 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-xs font-mono hover:border-indigo-500">z⁻¹</button>
+                <button type="button" data-latex="$\omega$" class="latex-insert-btn px-2 py-1 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-xs font-mono hover:border-indigo-500">ω</button>
+                <button type="button" data-latex="$\infty$" class="latex-insert-btn px-2 py-1 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-xs font-mono hover:border-indigo-500">∞</button>
+                <button type="button" data-latex="$\pm$" class="latex-insert-btn px-2 py-1 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-xs font-mono hover:border-indigo-500">±</button>
+                <button type="button" data-latex="$\det(zI - A) = 0$" class="latex-insert-btn px-2 py-1 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-xs font-mono hover:border-indigo-500">det</button>
+                <button type="button" data-latex="$e^{-sT}$" class="latex-insert-btn px-2 py-1 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-xs font-mono hover:border-indigo-500">e⁻ˢᵀ</button>
+                <button type="button" data-latex="$\begin{bmatrix} a & b \\ c & d \end{bmatrix}$" class="latex-insert-btn px-2 py-1 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-xs font-mono hover:border-indigo-500">Ma trận</button>
+              </div>
+
+              <textarea id="ed-q-text" rows="3"
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                placeholder="Nhập nội dung câu hỏi..."></textarea>
+            </div>
+
+            <!-- Image Upload Section -->
+            <div class="space-y-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">🖼️ Hình ảnh câu hỏi / Sơ đồ khối</h3>
+                <span class="text-[11px] text-slate-500 dark:text-slate-400">Tự động nén ảnh (tối đa 1200px) • Hỗ trợ dán Ctrl+V</span>
+              </div>
+
+              <!-- Drag & Drop / File Picker -->
+              <div id="ed-img-dropzone"
+                class="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-4 text-center bg-slate-50/70 dark:bg-slate-800/40 hover:border-indigo-400 dark:hover:border-indigo-500 transition cursor-pointer">
+                <input id="ed-img-file" type="file" accept="image/*" class="hidden" />
+                <div id="ed-img-empty-prompt" class="space-y-1.5 py-2">
+                  <div class="text-2xl">📤</div>
+                  <p class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">
+                    Bấm để chọn ảnh từ máy, kéo thả ảnh vào đây, hoặc nhấn <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 font-mono text-xs">Ctrl+V</kbd> để dán ảnh chụp màn hình
+                  </p>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400">Hỗ trợ PNG, JPG, WEBP</p>
+                </div>
+
+                <!-- Image Preview when uploaded -->
+                <div id="ed-img-preview-wrap" class="hidden space-y-3">
+                  <img id="ed-img-preview" src="" alt="Xem trước hình ảnh câu hỏi" class="max-h-60 mx-auto rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm object-contain bg-white" />
+                  <div class="flex flex-wrap items-center justify-center gap-2">
+                    <button id="btn-ed-change-img" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-xs font-bold">
+                      🔄 Đổi ảnh khác
+                    </button>
+                    <button id="btn-ed-remove-img" type="button" class="px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-xs font-bold">
+                      🗑️ Xóa ảnh
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Image URL Input -->
+              <div class="flex gap-2">
+                <input id="ed-img-url" type="url" placeholder="Hoặc dán đường dẫn URL hình ảnh (https://...) rồi bấm Áp dụng"
+                  class="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <button id="btn-ed-apply-url" type="button"
+                  class="px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-xs font-bold transition">
+                  Áp dụng URL
+                </button>
+              </div>
+            </div>
+
+            <!-- Options Editor -->
+            <div class="space-y-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">Các đáp án (chọn nút tròn cho đáp án đúng)</h3>
+                <button id="btn-ed-add-opt" type="button"
+                  class="px-3 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs font-bold">
+                  + Thêm đáp án
+                </button>
+              </div>
+              <div id="ed-options-container" class="space-y-2">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Preview Card -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-indigo-200 dark:border-indigo-900/60 p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                👁️ Xem trước trực tiếp (Live Preview KaTeX)
+              </h3>
+            </div>
+            <div id="ed-live-preview" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 2: BACKUP & PUBLISH -->
+      <div id="settings-sub-backup" class="hidden max-w-3xl mx-auto space-y-5">
+        <!-- Stats Summary -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm text-center">
+            <div id="backup-stat-total" class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">218</div>
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">Tổng số câu hỏi hiện tại</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm text-center">
+            <div id="backup-stat-edited" class="text-2xl font-extrabold text-amber-600 dark:text-amber-400">0</div>
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">Số câu đã sửa / thêm mới</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm text-center">
+            <div id="backup-stat-images" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">0</div>
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">Số câu đã có hình ảnh</div>
+          </div>
+        </div>
+
+        <!-- Publish updated index.html for GitHub Pages -->
+        <div class="bg-gradient-to-br from-indigo-50 to-violet-50 dark:from-indigo-950/40 dark:to-violet-950/30 rounded-2xl border border-indigo-200 dark:border-indigo-800/60 p-6 shadow-sm space-y-3">
+          <h3 class="text-base font-extrabold text-indigo-900 dark:text-indigo-200">🚀 Xuất bản lên GitHub Pages cho bạn bè</h3>
+          <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            Đóng gói toàn bộ câu hỏi hiện tại (bao gồm mọi nội dung bạn vừa sửa, câu hỏi mới thêm và toàn bộ hình ảnh sơ đồ đã tải lên) vào một file <strong>index.html</strong> duy nhất. Bạn chỉ cần tải file này lên kho GitHub Pages là bạn bè mở link sẽ thấy ngay bản mới nhất!
+          </p>
+          <button id="btn-export-html" type="button"
+            class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-500/20 transition">
+            📦 Tải file index.html đã cập nhật
+          </button>
+        </div>
+
+        <!-- JSON Backup / Restore -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">💾 Sao lưu & Chia sẻ dữ liệu chỉnh sửa (.json)</h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Xuất file JSON chứa các câu đã chỉnh sửa và hình ảnh để lưu dự phòng hoặc gửi cho bạn bè nhập vào máy họ.</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button id="btn-export-json" type="button"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">
+              ⬇️ Xuất dữ liệu (.json)
+            </button>
+            <label class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 font-bold text-sm cursor-pointer transition inline-flex items-center gap-1.5">
+              <span>⬆️ Nhập dữ liệu (.json)</span>
+              <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Danger Zone -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-rose-200 dark:border-rose-900/60 p-6 shadow-sm space-y-3">
+          <h3 class="text-base font-bold text-rose-700 dark:text-rose-400">⚠️ Vùng khôi phục dữ liệu</h3>
+          <div class="flex flex-wrap gap-3">
+            <button id="btn-restore-all-base" type="button"
+              class="px-4 py-2.5 rounded-xl border border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/50 text-rose-700 dark:text-rose-300 font-bold text-sm transition">
+              ↺ Khôi phục toàn bộ đề gốc (218 câu)
+            </button>
+            <button id="btn-clear-history-settings" type="button"
+              class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-sm transition">
+              🗑️ Xóa lịch sử làm bài
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <!-- ==================== CUSTOM MODAL (No alert/confirm) ==================== -->
-  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl">
-      <h3 id="modal-title" class="text-lg font-bold text-slate-900 dark:text-white mb-2">Xác nhận</h3>
-      <p id="modal-message" class="text-sm text-slate-600 dark:text-slate-300 mb-6"></p>
-      <div class="flex items-center justify-end gap-2.5">
-        <button id="modal-cancel" type="button" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-semibold text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-          Hủy
-        </button>
-        <button id="modal-confirm" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition">
-          Đồng ý
-        </button>
-      </div>
-    </div>
+  <!-- ==================== LIGHTBOX MODAL (ZOOM IMAGE) ==================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4 cursor-zoom-out">
+    <button id="lightbox-close" type="button" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-xl font-bold flex items-center justify-center transition">✕</button>
+    <img id="lightbox-img" src="" alt="Phóng to sơ đồ câu hỏi" class="max-w-full max-h-[90vh] rounded-xl shadow-2xl object-contain bg-white" />
   </div>
 
-  <!-- ==================== RAW 218 QUESTIONS DATA (100% COMPLETE) ==================== -->
-  <script type="text/plain" id="raw-questions-data">
-Câu 1: Cho hệ thống điều khiển được mô tả bằng hệ phương trình trạng thái: $\begin{bmatrix} x_1(k+1) \\ x_2(k+1) \end{bmatrix} = \begin{bmatrix} 1 & 0.485 \\ -2 & 0.85 \end{bmatrix} \begin{bmatrix} x_1(k) \\ x_2(k) \end{bmatrix} + \begin{bmatrix} 0.0142 \\ 0.0245 \end{bmatrix} u(k)$, $y(k) = \begin{bmatrix} 1 & 0 \end{bmatrix} \begin{bmatrix} x_1(k) \\ x_2(k) \end{bmatrix}$. Kết luận nào là đúng?
-A. Hệ thống không điều khiển được hoàn toàn.
-B. Hệ thống không quan sát được.
-C. Hạng của ma trận quan sát được $\text{Rank}(M) = 3$.
-*D. Hệ thống quan sát được hoàn toàn.
-
-Câu 2: Phương trình đặc trưng của hệ hồi tiếp trạng thái là: $\det(zI - A_c) = \begin{vmatrix} z - (2.5 - k_1) & -1 \\ 1 + k_2 & z \end{vmatrix} = 0$. Bộ hồi tiếp có 2 nghiệm cực là $0.5$ khi:
-A. $k_1 = 1.63; k_2 = 0.5$.
-B. $k_1 = 1.91; k_2 = 0.7$.
-C. $k_1 = 1.52; k_2 = 1.3$.
-*D. $k_1 = 1.5; k_2 = -0.75$.
-
-Câu 3: Trong thiết kế bộ điều khiển PID số, thành phần tích phân (I) của bộ điều khiển có tác dụng chính là gì?
-A. Tăng độ ổn định của hệ thống.
-*B. Xóa bỏ sai số xác lập (steady-state error).
-C. Cải thiện độ nhạy của hệ thống đối với nhiễu đầu vào.
-D. Giảm độ vọt lố (overshoot) của hệ thống.
-
-Câu 4: [IMG] Cho hệ điều khiển có sơ đồ khối sau, hỏi sai số xác lập của hệ là:
-A. $\infty$.
-B. Kết quả khác.
-*C. $2/51$.
-D. $0$.
-
-Câu 5: Cho hệ thống có hàm truyền $G(z) = \frac{Y(z)}{R(z)} = \frac{0.1}{z^2 - 1.3z + 0.4}$, khi tín hiệu đầu vào là $r(k) = \delta(k)$ (điều kiện ban đầu bằng 0), thì chuỗi giá trị đầu ra $y(k)$ là:
-A. $y(k) = \{0; 0; 0.1; 0.23; 0.359; ...\}$.
-B. $y(k) = \{0; 0; 0.1; 0.13; 0.359; 0.1157; ...\}$.
-C. $y(k) = \{0; 0.1; 0.23; 0.359; 0.4747; ...\}$.
-*D. $y(k) = \{0; 0; 0.1; 0.13; 0.129; 0.1157; ...\}$.
-
-Câu 6: Kết luận nào về ưu điểm của hệ điều khiển số dưới đây là không chính xác:
-A. Có khả năng tái lập trình.
-B. Nhỏ gọn, tốn ít năng lượng.
-*C. Tốc độ xử lý, tính toán không bị giới hạn.
-D. Giá thành rẻ.
-
-Câu 7: Phát biểu nào sau đây là KHÔNG đúng:
-*A. Hệ thống điều khiển số nằm ở biên giới ổn định khi hệ có ít nhất 1 nghiệm cực là nghiệm ảo.
-B. Hệ thống sẽ không ổn định nếu có một nghiệm nào đó nằm ngoài vòng tròn đơn vị.
-C. Trên mặt phẳng Z, hệ thống sẽ ổn định khi tất cả các nghiệm số của phương trình đặc tính phân bổ bên trong vòng tròn đơn vị.
-D. Vòng tròn đơn vị là biên giới ổn định trên mặt phẳng Z.
-
-Câu 8: [IMG] Biết rằng: $G_1(z) = Z\{G_1(s)\}$, $G_2(z) = Z\{G_2(s)\}$, $G_1G_2(z) = Z\{G_1(s)G_2(s)\}$, $G(z) = Z\{G(s)\}$, $GH(z) = Z\{G(s)H(s)\}$. Hai khâu nối tiếp không cách nhau bởi khâu lấy mẫu có hàm truyền $G(z)$ là:
-A. $G(z) = \frac{Y(z)}{R(z)} = G_1(z)G_2(z)$.
-B. $G(z) = \frac{Y(z)}{R(z)} = \frac{G(z)}{1 + G(z)}$.
-C. $G(z) = \frac{Y(z)}{R(z)} = \frac{G(z)}{1 + GH(z)}$.
-*D. $G(z) = \frac{Y(z)}{R(z)} = G_1G_2(z)$.
-
-Câu 9: [IMG] Phương trình đặc tính của hệ hồi tiếp trạng thái là:
-A. $\det[zI + A_d + B_dK] = 0$.
-B. $\det[zI - A_d + B_dK] > 0$.
-C. $\det[zI - A_d - B_dK] = 0$.
-*D. $\det[zI - A_d + B_dK] = 0$.
-
-Câu 10: Biến đổi z của $y(n) = x(n + 2)u(n)$ là:
-A. $z^2X(z) + z^2x(0) + zx(1)$.
-*B. $z^2X(z) - z^2x(0) - zx(1)$.
-C. $z^2X(z) - z^2x(0) + zx(1)$.
-D. $z^2X(z) + z^2x(0) - zx(1)$.
-
-Câu 11: [IMG] Chọn đáp án đúng: Cho hệ điều khiển số có sơ đồ bên dưới, để hệ có nghiệm cực mong muốn là $z = 0.15$, thì chu kỳ trích mẫu $T$ phải bằng:
-*A. $0.1\text{s}$.
-B. $0.15\text{s}$.
-C. $0.7\text{s}$.
-D. $0.01\text{s}$.
-
-Câu 12: Cho hàm truyền của hệ thống hở được cho bởi: $\frac{e^{-2s}}{1 + 7s}$. Biết $T = 1\text{ (s)}$, $k = 5$. Hàm truyền Dead-beat của hệ là:
-A. $D(z) = \frac{1 - 0.267z^{-1} - z^{-3}}{0.153z^{-3}(1 - z^{-5})}$.
-B. $D(z) = \frac{1 - 0.467z^{-1} - z^{-3}}{0.153z^{-3}(1 - z^{-5})}$.
-*C. $D(z) = \frac{1 - 0.867z^{-1}}{0.133z^{-3}} \cdot \frac{z^{-3}}{1 - z^{-5}}$.
-D. $D(z) = \frac{1 - 0.467z^{-1}}{0.173z^{-3}} \cdot \frac{1-z^{-3}}{z^{-5}}$.
-
-Câu 13: Cho hệ thống số có phương trình trạng thái sau: $x(k+1) = A_dx(k) + B_dr(k)$, $y(k) = C_dx(k)$. Trong đó: $A_d = \begin{bmatrix} 0 & 1 \\ -0.7 & -1.7 \end{bmatrix}; B_d = \begin{bmatrix} 0 \\ 2 \end{bmatrix}; C_d = \begin{bmatrix} 1 & 0 \end{bmatrix}$. Hàm truyền đạt của hệ là:
-A. $G(z) = \frac{2}{z^2 - 1.7z + 0.7}$.
-*B. $G(z) = \frac{2}{z^2 + 1.7z + 0.7}$.
-C. $G(z) = \frac{2}{z^2 - 2.7z + 0.7}$.
-D. $G(z) = \frac{5}{z^2 + 1.7z - 0.7}$.
-
-Câu 14: Cho phương trình trạng thái của hệ ĐKS có các ma trận sau: $A = \begin{bmatrix} 2.5 & 1 \\ -1 & 0 \end{bmatrix}; B = \begin{bmatrix} 0 \\ 1 \end{bmatrix}; C = \begin{bmatrix} 1 & 0 \end{bmatrix}; D = 0$. Hệ có các cực là:
-A. $z_1 = 1.9; z_2 = -0.61$.
-B. $z_1 = 1.5; z_2 = 0.57$.
-C. $z_1 = 0.9; z_2 = 0.82$.
-*D. $z_1 = 2.0; z_2 = 0.50$.
-
-Câu 15: [IMG] Cho hệ thống điều khiển rời rạc có sơ đồ khối như hình vẽ: Với $G(s) = \frac{10}{s + 7}$, chu kỳ lấy mẫu $T = 0.2\text{ (s)}$. Hàm truyền hở của hệ là:
-A. $G(z) = \frac{2.07}{z - 0.247}$.
-B. $G(z) = \frac{7.07}{z - 0.247}$.
-C. $G(z) = \frac{4.07}{z - 0.247}$.
-*D. $G(z) = \frac{1.07}{z - 0.247}$.
-
-Câu 16: [IMG] Cho sơ đồ khối hệ thống điều khiển số như hình. Tìm hàm truyền kín của hệ thống $G_K(z)$? Với $G(s) = \frac{3}{s + 2}$, chu kỳ lấy mẫu $T = 0.5$. Hàm truyền kín của hệ thống $G_K(z)$ là:
-A. $G_K(z) = \frac{G(z)}{1 + G(z)} = \frac{0.948}{z - 0.580}$.
-B. $G(z) = \frac{0.948}{0.368 - z}$.
-*C. $G_K(z) = \frac{G(z)}{1 + G(z)} = \frac{0.948}{z + 0.580}$.
-D. $G_K(z) = \frac{G(z)}{1 + G(z)} = \frac{0.948}{z + 1}$.
-
-Câu 17: Cho $F(z) = \frac{10z}{(z - 1)(z - 0.5)}$ thì:
-*A. $f(k) = 20(1(k) - (0.5)^k)$.
-B. $f(k) = 20((0.5)^k - 1(k))$.
-C. $f(k) = 10(1(k) - (0.5)^k)$.
-D. $f(k) = 10((0.5)^k - 1(k))$.
-
-Câu 18: Chọn đáp án đúng: Cho hệ thống có hàm truyền $G(z) = \frac{0.1}{z^2 - 1.3z + 0.4} = \frac{Y(z)}{R(z)}$, khi tín hiệu đầu vào là $r(k) = 1(k)$ (điều kiện ban đầu bằng 0), thì chuỗi giá trị đầu ra $y(k)$ là:
-A. $y(k) = \{0; 0; 0.1; 0.13; 0.129; 0.1157; ...\}$.
-B. $y(k) = \{0; 0.1; 0.13; 0.129; 0.1157; ...\}$.
-C. $y(k) = \{0; 0; 0.1; 0.23; 0.359; ...\}$.
-*D. $y(k) = \{0; 0; 0.1; 0.23; 0.359; 0.4747; ...\}$.
-
-Câu 19: [IMG] Cho hệ thống điều khiển số có sơ đồ như hình dưới đây. Cho hệ có phương trình trạng thái là: $x(k+1) = Gx(k) + Hu(k)$, $y(k) = Cx(k)$. Biết $G = \begin{bmatrix} 0 & 1 \\ -0.16 & -1 \end{bmatrix}; H = \begin{bmatrix} 0 \\ 1 \end{bmatrix}; K = \begin{bmatrix} 0.34 & -2 \end{bmatrix}; C = \begin{bmatrix} 1 & 0 \end{bmatrix}$. Hàm truyền đạt $G_K(z) = \frac{Y(z)}{R(z)}$ của hệ kín là:
-A. $G_k(z) = \frac{K_0}{z^2 - z - 0.5}$.
-*B. $G_k(z) = \frac{K_0}{z^2 - z + 0.5}$.
-C. $G_k(z) = \frac{K_0}{z^2 + z - 0.5}$.
-D. $G_k(z) = \frac{K_0}{z^2 + z + 0.5}$.
-
-Câu 20: Biến đổi z của $\cos(\omega n)u(n)$ là:
-A. $\frac{z(z - \cos\omega)}{z^2 + 2z\cos\omega + 1}$.
-B. $\frac{z(z + \cos\omega)}{z^2 + 2z\cos\omega + 1}$.
-C. $\frac{z(z + \cos\omega)}{z^2 - 2z\cos\omega + 1}$.
-*D. $\frac{z(z - \cos\omega)}{z^2 - 2z\cos\omega + 1}$.
-
-Câu 21: Hệ thống hồi tiếp có khâu lấy mẫu trong kênh sai số có hàm truyền là:
-A. $G_k(z) = \frac{C(z)}{R(z)} = \frac{G(z)}{1 + G(z)}$.
-B. $G(z) = \frac{C(z)}{R(z)} = G_1G_2(z)$.
-*C. $G_k(z) = \frac{C(z)}{R(z)} = \frac{G(z)}{1 + GH(z)}$.
-D. $G(z) = \frac{C(z)}{R(z)} = G_1(z)G_2(z)$.
-
-Câu 22: [IMG] Sơ đồ khối dưới đây là của hàm truyền hệ rời rạc nào?
-*A. Khâu nối tiếp được phân biệt bởi khâu lấy mẫu đồng bộ.
-B. Hai khâu nối tiếp không cách nhau bởi khâu lấy mẫu.
-C. Hệ thống hồi tiếp âm đơn vị không có khâu lấy mẫu.
-D. Hai khâu mắc song song có khâu lấy mẫu ở đầu ra.
-
-Câu 23: Hệ rời rạc ổn định theo tiêu chuẩn Jury là:
-*A. Điều kiện cần và đủ để hệ thống ổn định là tất cả các hệ số hàng lẻ, cột 1 của bảng Jury đều dương.
-B. Điều kiện cần và đủ để hệ thống ổn định là tất cả các hệ số hàng chẵn, cột 1 của bảng Jury đều dương.
-C. Điều kiện cần và đủ để hệ thống ổn định là tất cả các hệ số hàng lẻ, cột 1 của bảng Jury đều âm.
-D. Điều kiện cần và đủ để hệ thống ổn định là tất cả các hệ số hàng chẵn, cột 1 của bảng Jury đều âm.
-
-Câu 24: Cho $x(k)$ là chuỗi tín hiệu rời rạc. Biến đổi Z của $x(k)$ là:
-A. $X(z) = Z\{x(k)\} = \sum_{k=+\infty}^{-\infty} x(k)z^{-k}$.
-B. $X(z) = Z\{x(k)\} = \sum_{k=-\infty}^{+\infty} x(k)z^{k}$.
-*C. $X(z) = Z\{x(k)\} = \sum_{k=-\infty}^{+\infty} x(k)z^{-k}$.
-D. $X(z) = Z\{x(k)\} = \sum_{k=0}^{+\infty} x(k)z^{-k}$.
-
-Câu 25: Dựa vào mối quan hệ giữa nghiệm zero $\omega_{z0}$ và nghiệm các cực $\omega_{ws}$ mà ta phân loại bộ bù nếu $\omega_{z0} < \omega_{ws}$:
-A. Ta có bù không liên tục.
-B. Ta có bù trễ pha.
-C. Ta có bù liên tục.
-*D. Ta có bù sớm pha.
-
-Câu 26: Hệ thống điều khiển rời rạc ổn định là:
-A. Tất cả các nghiệm của phương trình đặc trưng đều nằm bên phải mặt phẳng phức.
-*B. Tất cả các nghiệm của phương trình đặc trưng đều nằm bên trong vòng tròn đơn vị.
-C. Tất cả các nghiệm của phương trình đặc trưng đều nằm bên ngoài vòng tròn đơn vị.
-D. Tất cả các nghiệm của phương trình đặc trưng đều nằm bên trái vòng tròn đơn vị.
-
-Câu 27: [IMG] Cho hệ thống rời rạc như hình vẽ: Biết $A_d = \begin{bmatrix} 2 & 0.3 \\ 0 & 0.3 \end{bmatrix}, B_d = \begin{bmatrix} 0.09 \\ 0.3 \end{bmatrix}, C_d = \begin{bmatrix} 10 & 0 \end{bmatrix}$.
-*A. $k_1 = 8,836; k_2 = 1,1256$.
-B. $k_1 = 9,04; k_2 = 1,81$.
-C. $k_1 = 14,7; k_2 = 1,2$.
-D. $k_1 = 4,7; k_2 = 0,85$.
-
-Câu 28: Phương trình sai phân mô tả hệ rời rạc có hàm truyền là: $G(z) = \frac{C(z)}{R(z)} = \frac{z^2 + 3}{2z^3 + z^2 + 5z + 4}$
-*A. $c(k + 3) + 0.5c(k + 2) + 2.5c(k + 1) + 2c(k) = 0.5r(k + 2) + 1.5r(k)$.
-B. $c(k + 3) + 0.5c(k + 2) + 2.5c(k + 1) + 2c(k) = 0.5r(k - 2) + 1.5r(k - 1)$.
-C. $c(k + 3) = 0.5c(k + 2) + 2.5c(k + 1) + 2c(k) - 0.5r(k + 2) + 1.5r(k)$.
-D. $c(k - 3) - 0.5c(k - 2) + 2.5c(k - 1) + 2c(k) = -0.5r(k + 2) + 1.5r(k)$.
-
-Câu 29: Xét tính ổn định cho hệ thống có mô hình trạng thái: $x_{k+1} = \begin{bmatrix} 2 & 1 \\ 0 & 3 \end{bmatrix} x_k + \begin{bmatrix} 2 \\ 1 \end{bmatrix} u_k$ với $x_k = \begin{bmatrix} x_1 \\ x_2 \end{bmatrix}$, $y_k = \begin{bmatrix} 1 & 2 \end{bmatrix} x_k$.
-A. Hệ thống là ổn định.
-*B. Hệ thống không ổn định.
-C. Hệ thống ổn định khi tín hiệu vào là hàm dirac.
-D. Hệ thống ổn định khi tín hiệu vào là hàm nấc đơn vị.
-
-Câu 30: Quỹ đạo nghiệm số là:
-*A. Tập hợp tất cả các nghiệm của phương trình đặc tính của hệ thống khi có một thông số nào đó trong hệ thay đổi từ $0 \to \infty$.
-B. Tập hợp tất cả các nghiệm của phương trình đặc tính của hệ thống khi có một thông số nào đó trong hệ thay đổi từ $0 \to 1$.
-C. Tập hợp tất cả các nghiệm của phương trình đặc tính của hệ thống khi có một thông số nào đó trong hệ thay đổi từ $-\infty \to 0$.
-D. Tập hợp tất cả các nghiệm của phương trình đặc tính của hệ thống khi có một thông số nào đó trong hệ thay đổi từ $-\infty \to \infty$.
-
-Câu 31: [IMG] Biết rằng: $G(z) = Z\{G(s)\}$, $H(z) = Z\{H(s)\}$, $G_1(z) = Z\{G_1(s)\}$, $G_2(z) = Z\{G_2(s)\}$, $G_1G_2(z) = Z\{G_1(s)G_2(s)\}$, $GH(z) = Z\{G(s)H(s)\}$. Hệ thống hồi tiếp có các khâu lấy mẫu đồng bộ các khâu nối tiếp trong nhánh thuận có hàm truyền là:
-*A. $C(z) = \frac{R(z) \cdot G_1(z) \cdot G_2(z)}{1 + H \cdot G_2(z) \cdot G_1(z)}$.
-B. $C(z) = \frac{R(z) \cdot G_1G_2(z)}{1 + H(z) \cdot G_1G_2(z)}$.
-C. $C(z) = \frac{R(z) \cdot G_1(z)}{1 + G_2(z) \cdot H(z)}$.
-D. $C(z) = \frac{R(z) \cdot G_1(z) \cdot G_2(z)}{1 + G_1(z) \cdot H(z)}$.
-
-Câu 32: [IMG] Chọn đáp án đúng: Cho hệ điều khiển rời rạc có sơ đồ khối. Bộ điều khiển sử dụng trong sơ đồ là:
-A. Bộ điều khiển sớm pha.
-B. Bộ điều khiển phản hồi trạng thái.
-*C. Bộ điều khiển phản hồi sai lệch PI.
-D. Bộ điều khiển phản hồi sai lệch PD.
-
-Câu 33: Chọn đáp án đúng: Một đối tượng điều khiển có hàm truyền $G(s) = \frac{10}{10s + 1}$, tín hiệu đặt là hằng số, cần sử dụng bộ điều khiển nào để triệt tiêu được sai số xác lập:
-A. Bộ điều khiển phản hồi trạng thái.
-*B. Bộ điều khiển PI.
-C. Bộ điều khiển sớm pha.
-D. Bộ điều khiển PD.
-
-Câu 34: [IMG] Hàm truyền đạt kín của hệ thống sau là:
-*A. $G_k(z) = \frac{G_c(z)G(z)}{1 + G_c(z)GH(z)}$.
-B. $G_k(z) = \frac{G_c(z)G(z)}{1 + G_c(z)H(z)}$.
-C. $G_k(z) = \frac{G_c(z)G(z)}{1 + GH(z)}$.
-D. $G_k(z) = \frac{G_cG(z)}{1 + G_c(z)H(z)}$.
-
-Câu 35: [IMG] Đây là khâu gì?
-A. Khâu DAC.
-B. Khâu giữ bậc 0.
-C. Khâu lọc tín hiệu.
-*D. Khâu lấy mẫu dữ liệu.
-
-Câu 36: Phương trình mô tả hệ là: $x(k+1) = Ax(k) + Bu(k)$, $y(k) = Cx(k)$. Biết $A = \begin{bmatrix} 0 & 1 \\ 8 & 8 \end{bmatrix}, B = \begin{bmatrix} 0 \\ 1 \end{bmatrix}, C = \begin{bmatrix} 1 & 0 \end{bmatrix}$. Các cực của hệ thống là:
-A. $P_{z1} = 1.1; P_{z2} = 0.9$.
-B. $P_{z1} = -0.6; P_{z2} = 0.9$.
-*C. $P_{z1} = 8.9; P_{z2} = -0.9$.
-D. $P_{z1} = 4.2; P_{z2} = 2.1$.
-
-Câu 37: Cho $x(k)$ là chuỗi tín hiệu rời rạc. Biến đổi Z của $x(k)$ là:
-A. $X(z) = Z\{x(k)\} = \sum_{k=0}^{+\infty} x(k)z^k$.
-B. $X(z) = Z\{x(k)\} = \sum_{k=0}^{+\infty} x(k)z^{-k}$.
-C. $X(z) = Z\{x(k)\} = \sum_{k=-\infty}^{+\infty} x(k)z^k$.
-*D. $X(z) = Z\{x(k)\} = \sum_{k=-\infty}^{+\infty} x(k)z^{-k}$.
-
-Câu 38: [IMG] Chọn đáp án đúng: Cho hệ điều khiển số có sơ đồ bên dưới, để hệ có nghiệm cực mong muốn là $z = 0.15$, thì $K_p$ phải bằng:
-A. $0.3785$.
-B. $1.2295$.
-C. $0.0534$.
-D. $0.3204$.
-*E. $0.1934$.
-
-Câu 39: Cho hệ thống rời rạc mô tả bởi phương trình sai phân: $c(k + 3) + 2c(k + 2) - 5c(k + 1) + 3c(k) = 2r(k + 2) + r(k)$. Hàm truyền của hệ thống:
-A. $G(z) = \frac{C(z)}{R(z)} = \frac{z^{-1}}{1 + 2z^{-1} - 5z^{-2} + 3z^{-3}}$.
-B. $G(z) = \frac{R(z)}{C(z)} = \frac{z^{-1}(2 - z^{-1})}{1 + 2z^{-1} - 5z^{-2} + 3z^{-3}}$.
-*C. $G(z) = \frac{C(z)}{R(z)} = \frac{z^{-1}(2 + z^{-2})}{1 + 2z^{-1} - 5z^{-2} + 3z^{-3}}$.
-D. $G(z) = \frac{C(z)}{R(z)} = \frac{1}{1 + 2z^{-1} - 5z^{-2} + 3z^{-3}}$.
-
-Câu 40: [IMG] Xét hệ điều khiển số có sơ đồ cấu trúc như hình sau. Hãy cho biết phát biểu nào sau đây là đúng:
-*A. Với chu kỳ lấy mẫu $T = 0.1\text{s}$ và $T = 1\text{s}$ hệ thống ổn định; với $T = 4\text{s}$ hệ thống không ổn định.
-B. Với chu kỳ lấy mẫu $T = 0.1\text{s}$ hệ thống không ổn định; với $T = 4\text{s}$ và $T = 1\text{s}$ hệ thống ổn định.
-C. Với chu kỳ lấy mẫu $T = 1\text{s}$ hệ thống không ổn định; với $T = 4\text{s}$ và $T = 0.1\text{s}$ hệ thống ổn định.
-D. Với chu kỳ lấy mẫu $T = 0.1\text{s}$ và $T = 1\text{s}$ hệ thống không ổn định; với $T = 4\text{s}$ hệ thống ổn định.
-
-Câu 41: Hệ thống điều khiển số có hệ số tắt dần là $0.707$, tần số góc tự nhiên là $10\text{ (rad/s)}$, hệ có cặp cực quyết định là:
-A. $z_{1,2}^* = 0.515 \pm j0.502$.
-*B. $z_{1,2}^* = 0.375 \pm j0.302$.
-C. $z_{1,2}^* = -0.982 \pm j0.422$.
-D. $z_{1,2}^* = 0.426 \pm j0.583$.
-
-Câu 42: Hệ rời rạc cho hệ phương trình biến trạng thái: $x(k+1) = A_dx(k) + B_dr(k)$, $c(k) = C_dx(k)$. Phương trình đặc tính của hệ:
-A. $\det(zI - A_d) = 1$.
-*B. $\det(zI - A_d) = 0$.
-C. $\det(zI + A_d) = 1$.
-D. $\det(zI + A_d) = 0$.
-
-Câu 43: [IMG] Cho hệ thống điều khiển rời rạc có sơ đồ khối như hình vẽ: Với $G(s) = \frac{10}{s + 4}$; chu kỳ lấy mẫu $T = 0.1\text{ (s)}$. Giá trị xác lập của đáp ứng quá độ là:
-A. $y_{xl} = 0.414$.
-B. $y_{xl} = 0.514$.
-*C. $y_{xl} = 0.714$.
-D. $y_{xl} = 0.214$.
-
-Câu 44: [IMG] Cho hệ thống điều khiển số có sơ đồ như hình dưới đây. Cho hệ có phương trình trạng thái là: $x_{k+1} = Gx_k + Hu_k$, $y_k = Cx_k$. Biết $G = \begin{bmatrix} 0 & 1 \\ -0.16 & -1 \end{bmatrix}, H = \begin{bmatrix} 0 \\ 1 \end{bmatrix}, K = \begin{bmatrix} 0.34 & -2 \end{bmatrix}, C = \begin{bmatrix} 1 & 0 \end{bmatrix}$. Giá trị xác lập của đáp ứng với tín hiệu vào là hàm dốc đơn vị là:
-A. $y_\infty = 2K_0$.
-B. $y_\infty = K_0$.
-*C. $y_\infty = \infty$.
-D. $y_\infty = 1$.
-
-Câu 45: [IMG] Xét hệ điều khiển số có sơ đồ cấu trúc như hình sau: Khi $K = 8$ hệ thống có ổn định không?
-A. Hệ thống không ổn định.
-B. Cả 3 đáp án còn lại đều sai.
-C. Hệ ở biên giới ổn định.
-*D. Hệ thống ổn định.
-
-Câu 46: [IMG] Cho hệ rời rạc có sơ đồ khối (hỏi nghiệm cực của hệ):
-*A. $1$ và $0.4966$.
-B. $0.4966$.
-C. $1$ và $-7$.
-D. Kết quả khác.
-
-Câu 47: Cho hệ rời rạc có phương trình đặc trưng: $z^3 - 3z^2 + 2z - 0.5 = 0$. Phân tích tính ổn định bằng cách lập bảng Jury (Hàng 1: $1, -3, 2, -0.5$; Hàng 2: $-0.5, 2, -3, 1$; Hàng 3: $a, b, c$), giá trị của $b$ ở hàng 3 cột 2 trong bảng Jury sẽ là:
-A. $2$.
-B. $-4$.
-C. $0.5$.
-*D. $-2$.
-
-Câu 48: Cho hệ rời rạc có phương trình đặc trưng như sau, xác định $K$ để hệ ổn định: $(z + 0.5)(z - 0.2K) = 0$.
-A. $K > 0$.
-B. Không có giá trị nào của $K$ để hệ ổn định.
-C. $-1 < K < 1$.
-*D. $-5 < K < 5$.
-
-Câu 49: [IMG] Cho hệ thống có sơ đồ khối sau. Phương trình của hệ thống là:
-*A. $D(z) = \frac{1 + 4z^{-1} + 6z^{-2}}{1 + 2z^{-1} + 5z^{-2}}$.
-B. $D(z) = \frac{1 + 8z^{-1} + 7z^{-2}}{1 + 2z^{-1} + 5z^{-2}}$.
-C. $D(z) = \frac{1 - 4z^{-1} - 6z^{-2}}{1 + 2z^{-1} + 5z^{-2}}$.
-D. $D(z) = \frac{1 - 2z^{-1} - 5z^{-2}}{1 - 4z^{-1} - 6z^{-2}}$.
-
-Câu 50: Cho hệ thống điều khiển số có phương trình sai phân $y(n) - 2y(n - 1) + y(n - 2) = x(n) - x(n - 1)$ có $y(n) = 0$ với mọi giá trị $n < 0$. Nếu $x(n) = \delta(n)$ thì đáp ứng là:
-A. $0$.
-B. $2$.
-*C. $1$.
-D. $-1$.
-
-Câu 51: [IMG] Biết rằng: $G(z) = Z\{G(s)\}$, $H(z) = Z\{H(s)\}$, $G_1(z) = Z\{G_1(s)\}$, $G_2(z) = Z\{G_2(s)\}$, $G_1G_2(z) = Z\{G_1(s)G_2(s)\}$, $GH(z) = Z\{G(s)H(s)\}$. Hệ thống hồi tiếp có các khâu lấy mẫu đồng bộ các khâu nối tiếp trong nhánh thuận có hàm truyền là:
-A. $G(z) = \frac{G_1(z)G_2(z)}{1 - G_1(z)G_2H(z)}$.
-B. $G_k(z) = \frac{Y(z)}{R(z)} = \frac{G_1(z)G_2(z)}{1 + G_1(z)G_2(z)H(z)}$.
-*C. $G(z) = \frac{G_1(z)G_2(z)}{1 + G_1(z)G_2H(z)}$.
-D. $G(z) = \frac{G_1G_2(z)}{1 + G_1G_2H(z)}$.
-
-Câu 52: Khâu hiệu chỉnh có hàm truyền đạt: $G_c(z) = 4.3 \frac{z + 2.4}{z + 4.1}$
-*A. Khâu sớm pha.
-B. Khâu bậc 0.
-C. Khâu bậc 2.
-D. Khâu trễ pha.
-
-Câu 53: Cho hệ thống điều khiển số có phương trình sai phân $y(n) - 2y(n - 1) + y(n - 2) = x(n) - x(n - 1)$ có $y(n) = 0$ với mọi giá trị $n < 0$. Nếu $x(n) = \delta(n)$ thì đáp ứng $y(n)$ của hệ tại $n = 3$ sẽ là:
-A. $2$.
-B. $-1$.
-C. $0$.
-*D. $1$.
-
-Câu 54: [IMG] Dựa vào khâu lưu giữ bậc một hãy điền vào chỗ trống sau đây: "Đầu vào là ......... đầu ra là ......... có độ dốc được xác định từ hai mẫu trước đó."
-A. Hàm bậc nhất, xung Dirac.
-*B. Xung Dirac, hàm bậc nhất.
-C. Xung đơn vị, hàm bậc hai.
-D. Hàm bậc 2, xung đơn vị.
-
-Câu 55: Hệ điều khiển số có các nghiệm cực là: $z_1 = 0.52; z_2 = 0.34; z_3 = 0.52j$. Kết luận tính ổn định của hệ là:
-A. Hệ điều khiển số biên giới ổn định.
-B. Hệ điều khiển số không xác định.
-*C. Hệ điều khiển số ổn định.
-D. Hệ điều khiển số không ổn định.
-
-Câu 56: Hệ điều khiển số có các nghiệm cực là: $z_1 = 0.52; z_2 = 0.34 - 0.52j; z_3 = 0.34 + 0.52j$. Kết luận tính ổn định của hệ là:
-A. Hệ điều khiển số biên giới ổn định.
-*B. Hệ điều khiển số ổn định.
-C. Hệ điều khiển số không xác định.
-D. Hệ điều khiển số không ổn định.
-
-Câu 57: Như thế nào gọi là cấu trúc lai?
-*A. Là cấu trúc có tương tự và số.
-B. Là cấu trúc có tương tự và điều khiển thông minh.
-C. Là cấu trúc chỉ có số.
-D. Là cấu trúc chỉ có tương tự.
-
-Câu 58: Bộ điều khiển PID số có tác dụng gì trong hệ thống điều khiển?
-A. Chỉ tăng cường khả năng bù trễ thời gian của hệ thống.
-B. Chỉ cải thiện độ nhạy và sai số điều khiển của hệ thống.
-*C. Giảm thiểu sai lệch tĩnh và cải thiện đáp ứng quá độ.
-D. Tăng cường độ ổn định, nhưng không thay đổi đặc tính đáp ứng quá độ.
-
-Câu 59: [IMG] Cho hệ thống điều khiển số có sơ đồ như hình dưới đây. Nếu bộ điều khiển $G_D(z)$ là bộ điều khiển PID (với $T=0.1\text{s}$ hoặc theo sơ đồ) thì có hàm truyền là:
-*A. $G_D(z) = K_P + 10K_I\frac{z}{z-1} + \frac{K_D}{10}\frac{z-1}{z}$.
-B. $G_D(z) = K_P + 0.1K_I\frac{z}{z-1} + 10K_D\frac{z-1}{z}$.
-C. $G_D(z) = K_P + 10K_I\frac{z-1}{z} + \frac{K_D}{10}\frac{z}{z-1}$.
-D. $G_D(z) = K_P + K_I\frac{z}{z-1} + K_D\frac{z-1}{z}$.
-
-Câu 60: Cho hệ thống điều khiển số có phương trình sai phân: $y(n) - 3y(n - 1) + 2y(n - 2) = x(n) - 2x(n - 1)$. Giá trị của $y(3)$ khi $n \ge 0$ với $x(n) = 1(n)$ (hàm bậc thang đơn vị), điều kiện đầu $y(-1) = y(-2) = 1$ sẽ là:
-A. $3$.
-*B. $5$.
-C. $6$.
-D. $4$.
-
-Câu 61: Cho hệ thống điều khiển số có phương trình sai phân $y(n) = 0.25y(n - 1) + x(n)$ và $x(n) = \delta(n - 1)$, biết $y(n) = 0$ với mọi $n < 1$ thì giá trị $y(1)$ sẽ là:
-A. $\frac{1}{16}$.
-*B. $1$.
-C. $\frac{1}{64}$.
-D. $\frac{1}{4}$.
-
-Câu 62: Số nghiệm của đa thức $F(z) = 4z^3 - 8z^2 - z + 2$ nằm ngoài đường tròn đơn vị là bao nhiêu?
-A. $2$.
-B. $4$.
-*C. $1$.
-D. $3$.
-
-Câu 63: Để hệ thống ổn định thì bộ lọc phải có hệ số khuếch đại giảm ở:
-A. Lân cận $-\pi$ nên $\omega_{w0}$ và $\omega_{ws}$ cần phải lớn hơn $\omega_{-\pi}$.
-B. Lân cận $\pi$ nên $\omega_{w0}$ và $\omega_{ws}$ cần phải nhỏ hơn $\omega_{-\pi}$.
-*C. Lân cận $-\pi$ nên $\omega_{w0}$ và $\omega_{ws}$ cần phải nhỏ hơn $\omega_{-\pi}$.
-D. Lân cận $-\pi$ nên $\omega_{w0}$ và $\omega_{ws}$ cần phải nhỏ hơn $\omega_{\pi}$.
-
-Câu 64: Hai khâu nối tiếp không có bộ lấy mẫu ở giữa, hàm truyền tương đương là ($T = 0.2\text{ s}$): $G(s) = \frac{5e^{-0.2s}}{s^2}$
-A. $G(z) = \frac{0.1(z - 1)}{z(z + 1)^2}$.
-B. $G(z) = \frac{z(z + 1)}{(z - 1)^2}$.
-*C. $G(z) = \frac{0.1(z + 1)}{z(z - 1)^2}$.
-
-Câu 65: Cho hệ thống số có phương trình trạng thái sau: $x(k+1) = A_dx(k) + B_dr(k)$, $y(k) = C_dx(k)$. Trong đó: $A_d = \begin{bmatrix} 0 & 1 \\ -0.7 & -1.7 \end{bmatrix}; B_d = \begin{bmatrix} 0 \\ 2 \end{bmatrix}; C_d = \begin{bmatrix} 1 & 0 \end{bmatrix}$. Hàm truyền đạt của hệ là:
-*A. $G(z) = \frac{2}{z^2 + 1.7z + 0.7}$.
-B. $G(z) = \frac{5}{z^2 + 1.7z - 0.7}$.
-C. $G(z) = \frac{2}{z^2 - 1.7z + 0.7}$.
-D. $G(z) = \frac{2}{z^2 - 2.7z + 0.7}$.
-
-Câu 66: Khâu vi phân của hệ rời rạc hệ số vi phân là $2$, chu kì lấy mẫu $0.1\text{ (s)}$, hàm truyền đạt là:
-A. $G_D(z) = \frac{2}{0.1}(1 - z)$.
-*B. $G_D(z) = \frac{2}{0.1}(1 - z^{-1})$.
-C. $G_D(z) = \frac{0.1}{2}\frac{z}{z - 1}$.
-
-Câu 67: Phát biểu nào sau đây là đúng nhất:
-A. Hệ thống số được gọi là điều khiển được nếu ta tìm được vectơ điều khiển $U(k)$ để chuyển hệ thống từ trạng thái ban đầu bất kỳ đến trạng thái cuối bất kỳ trong một khoảng thời gian không giới hạn.
-B. Hệ thống số được gọi là điều khiển được nếu ta tìm được vectơ điều khiển $U(k)$ để chuyển hệ thống từ trạng thái cuối bất kỳ đến trạng thái ban đầu bất kỳ trong một khoảng thời gian giới hạn.
-*C. Hệ thống số được gọi là điều khiển được nếu ta tìm được vectơ điều khiển $U(k)$ để chuyển hệ thống từ trạng thái ban đầu bất kỳ đến trạng thái cuối bất kỳ trong một khoảng thời gian giới hạn.
-D. Hệ thống số được gọi là không điều khiển được nếu ta tìm được vectơ điều khiển $U(k)$ để chuyển hệ thống từ trạng thái ban đầu bất kỳ đến trạng thái cuối bất kỳ trong một khoảng thời gian giới hạn.
-
-Câu 68: Cho hệ thống rời rạc có phương trình đặc tính: $5z^3 + 2z^2 + 3z + 2 = 0$. Xét tính ổn định của hệ thống trên.
-A. Hệ không ổn định.
-B. Hệ thống liên tục.
-C. Hệ thống bất biến.
-*D. Hệ ổn định.
-
-Câu 69: Cho hệ mô tả bởi phương trình sai phân $y(n) - 2y(n-1) + y(n-2) = x(n) - x(n-1)$ có $y(n) = 0$ với mọi giá trị $n < 0$. Nếu $x(n) = 1(n)$ thì đáp ứng $y(n)$ sẽ là:
-*A. $y(n) = (n + 1)\cdot 1(n)$.
-B. $y(n) = (n - 1)\cdot 1(n)$.
-C. $y(n) = n\cdot 1(n)$.
-D. $y(n) = (n + 1)\cdot 1(n + 1)$.
-
-Câu 70: Khi thiết kế bộ điều khiển trễ pha, nếu yêu cầu về sai số xác lập cho dưới dạng hệ số vị trí $K_p = 9.9$, $K_p^* = 100$ thì $\beta$ là:
-A. $0.11$.
-B. $1.11$.
-*C. $0.099$.
-D. $0.99$.
-
-Câu 71: Dạng mô tả toán học hệ điều khiển số trong miền Z là:
-*A. Hàm truyền đạt.
-B. Phương trình sai phân.
-C. Phương trình trạng thái.
-D. Phương trình vi phân.
-
-Câu 72: Với giá trị nào của $K$ thì hệ có phương trình đặc trưng sau ổn định: $1 + G(z) = 1 + \frac{K(0.2z + 0.5)}{z^2 - 1.2z + 0.2} = 0$
-A. $0.5 < K < 4.2$.
-B. $0.285 < K < 2$.
-*C. $0.78 < K < 3.1$.
-D. $0.82 < K < 2.5$.
-
-Câu 73: Biến đổi z ngược của $\frac{z}{(1 + z)^2}$ là:
-A. $(-1)^{n-1}$.
-B. $(-1)^{n+1}$.
-*C. $(-1)^{n-1}n$.
-D. $(-1)^{n+1}n$.
-
-Câu 74: Cho hệ thống điều khiển được mô tả bằng hệ phương trình trạng thái, có các ma trận là: $A_d = \begin{bmatrix} 0 & 1 \\ -0.7 & -0.1 \end{bmatrix}; B_d = \begin{bmatrix} 0 \\ 2 \end{bmatrix}; C_d = \begin{bmatrix} 1 & 0 \end{bmatrix}$. Hàm truyền đạt của hệ là:
-A. $G(z) = \frac{z + 0.6}{z(z + 0.1) + 0.7}$.
-B. $G(z) = \frac{2}{z(z + 0.1)}$.
-C. $G(z) = \frac{z + 0.7}{z(z + 0.1) + 0.7}$.
-*D. $G(z) = \frac{2}{z(z + 0.1) + 0.7}$.
-
-Câu 75: Cho hệ thống điều khiển số có phương trình sai phân $y(n) = 0.25y(n - 1) + x(n)$ và $x(n) = \delta(n - 1)$, biết $y(n) = 0$ với mọi $n < 1$ thì giá trị $y(2)$ sẽ là:
-A. $\frac{1}{16}$.
-B. $\frac{1}{64}$.
-*C. $\frac{1}{4}$.
-D. $1$.
-
-Câu 76: Hệ điều khiển số có cặp cực quyết định là $z_{1,2}^* = 0.759 \pm j0.2587 = 0.8019\angle 0.3285$. Thời gian quá độ của hệ theo tiêu chuẩn 5% (với $T=0.1\text{s}$):
-A. $1.54\text{ (s)}$.
-B. $2.31\text{ (s)}$.
-*C. $1.36\text{ (s)}$.
-D. $4.4\text{ (s)}$.
-
-Câu 77: Xét hệ thống có hàm truyền đạt: $G(z) = \frac{z + 3}{z(z + 1)(z - 1)}$. Nhận xét về tính ổn định của hệ:
-A. Hệ thống ổn định khi tín hiệu vào là hàm nấc đơn vị.
-B. Hệ thống không ổn định.
-*C. Hệ thống ở biên giới ổn định.
-D. Hệ thống ổn định.
-
-Câu 78: Cho hệ bậc 1 có nghiệm cực $z = 3e^{-T} - 2$, điều kiện của $T$ để hệ ổn định là:
-A. $T > 0.5\text{ (s)}$.
-B. Hệ luôn ổn định với mọi $T$.
-*C. $0 < T < 1.0986\text{ (s)}$.
-D. $0 < T < 0.5493\text{ (s)}$.
-
-Câu 79: Hệ điều khiển số bao gồm:
-A. Hệ thu thập xử lý tín hiệu vi xử lý.
-*B. Hệ thu thập xử lý tín hiệu vi xử lý, vi điều khiển, các hệ thống lớn có máy tính số.
-C. Vi điều khiển.
-D. Các hệ thống lớn có máy tính số.
-
-Câu 80: [IMG] Hàm truyền đạt tương đương của hệ $G_1(s) = \frac{1}{s + a}; G_2(s) = \frac{1}{s + b}$:
-A. $G(z) = \frac{z}{(z - e^{-aT})^2(z - e^{-bT})}$.
-B. $G(z) = \frac{z^2}{(z + e^{-aT})(z + e^{-bT})}$.
-*C. $G(z) = \frac{z}{(z - e^{-aT})(z - e^{-bT})}$.
-D. $G(z) = \frac{z}{(z + e^{-aT})(z + e^{-bT})}$.
-
-Câu 81: Với giá trị nào của $K$ thì hệ có phương trình đặc trưng sau ổn định: $1 + G(z) = 1 + \frac{K(0.2z + 0.5)}{z^2 - 1.2z + 0.2} = 0$.
-*A. $0.78 < K < 3.1$.
-B. $0.82 < K < 2.5$.
-C. $0.5 < K < 4.2$.
-D. $0.285 < K < 2$.
-
-Câu 82: Cho hệ có phương trình trạng thái là: $x_{k+1} = Gx_k + Hu_k$, $y_k = Cx_k$. Biết $G = \begin{bmatrix} 0 & 1 \\ -0.16 & -1 \end{bmatrix}; H = \begin{bmatrix} 0 \\ 1 \end{bmatrix}$. Với bộ điều khiển phản hồi trạng thái $K = \begin{bmatrix} K_1 & K_2 \end{bmatrix}$ thì phương trình đặc trưng của hệ kín là:
-*A. $z^2 + (1 + K_2)z + 0.16 + K_1 = 0$.
-B. $A(z) = z^2 + (1 + K_2)z + 0.16 + K_1$.
-C. $z^2 + (1 - K_2)z + 0.16 + K_1 = 0$.
-D. $A(z) = z^2 + (1 - K_2)z + 0.16 + K_1$.
-
-Câu 83: Cho bộ điều khiển Dead beat: $D(z) = \frac{4z^2 + z + 2}{z^2 + z + 2}$. Thực thi bộ điều khiển trên theo công thức nào là đúng:
-*A. $u(k) = 4e(k) + e(k - 1) + 2e(k - 2) - u(k - 1) - 2u(k - 2)$.
-B. $u(k) = 2e(k) + e(k - 1) + 4e(k - 2) - u(k - 1) - 2u(k - 2)$.
-C. $u(k) = 4e(k) + e(k - 1) + 2e(k - 2) - 2u(k - 1) - u(k - 2)$.
-D. $u(k) = 4e(k) + e(k - 1) + 2e(k - 2) + 2u(k - 1) + u(k - 2)$.
-
-Câu 84: Cho hệ thống điều khiển số được mô tả bởi phương trình sai phân $y(n) - 2y(n-1) + y(n-2) = r(n) - r(n - 1)$. Giá trị xác lập của đáp ứng của hệ với tín hiệu vào là hàm nấc đơn vị sẽ là:
-A. $0.5$.
-B. $1$.
-*C. $\infty$.
-D. $0$.
-
-Câu 85: Bộ điều khiển PID số có tác dụng gì trong hệ thống điều khiển?
-A. Tăng cường độ ổn định, nhưng không thay đổi đặc tính đáp ứng quá độ.
-*B. Giảm thiểu sai lệch tĩnh và cải thiện đáp ứng quá độ.
-C. Chỉ tăng cường khả năng bù trễ thời gian của hệ thống.
-D. Chỉ cải thiện độ nhạy và sai số điều khiển của hệ thống.
-
-Câu 86: Cho hệ thống rời rạc mô tả bởi phương trình sai phân: $y(k + 3) + 2y(k + 2) + 5y(k) = 2r(k + 2) + r(k)$. Hàm truyền của hệ thống:
-A. $G(z) = \frac{Y(z)}{R(z)} = \frac{z^{-2}}{1 + 2z^{-1} + 5z^{-3}}$.
-B. $G(z) = \frac{Y(z)}{R(z)} = \frac{2 + z^{-2}}{1 + 2z^{-1} + 5z^{-3}}$.
-*C. $G(z) = \frac{Y(z)}{R(z)} = \frac{z^{-1}(2 + z^{-2})}{1 + 2z^{-1} + 5z^{-3}}$.
-D. $G(z) = \frac{Y(z)}{R(z)} = \frac{2}{1 + 2z^{-2} + 5z^{-3}}$.
-
-Câu 87: Chọn đáp án đúng: Cho hệ thống có hàm truyền $G(z) = \frac{0.1}{z^2 - 1.3z + 0.4} = \frac{Y(z)}{R(z)}$, khi tín hiệu đầu vào là $r(k) = 1(k)$ (điều kiện ban đầu bằng 0), thì chuỗi giá trị đầu ra $y(k)$ là:
-A. $y(k) = \{0; 0; 0.1; 0.13; 0.129; 0.1157; ...\}$.
-B. $y(k) = \{0; 0.1; 0.23; 0.359; 0.4747; ...\}$.
-C. $y(k) = \{0; 0.1; 0.13; 0.129; 0.1157; ...\}$.
-*D. $y(k) = \{0; 0; 0.1; 0.23; 0.359; ...\}$.
-
-Câu 88: [IMG] Cho hệ thống điều khiển có sơ đồ như hình. Biết $G(s) = \frac{2}{s + 5}$ thì đáp ứng của hệ kín khi tín hiệu vào là hàm nấc đơn vị là:
-A. $Y(z) = \frac{0.178z}{(z + 0.17)(z - 1)}$.
-B. $Y(z) = \frac{0.178z}{(z + 0.17)(z + 1)}$.
-*C. $Y(z) = \frac{0.178}{(1 + 0.17z^{-1})(1 - z^{-1})}$.
-D. $Y(z) = \frac{0.178z}{(z - 0.17)(z - 1)}$.
-
-Câu 89: Chuỗi $x(k)$ biến đổi Z ngược của hàm $X(z) = \frac{z}{z^2 - 3z + 6}$ là:
-*A. $X(k) = \{1, 3, 3, -9, 9, ...\}$.
-B. $X(k) = \{1, 3, 5, 9, 22, ...\}$.
-C. $X(k) = \{1, 3, 5, 3, 15, ...\}$.
-D. $X(k) = \{1, 3, 5, 15, 23, ...\}$.
-
-Câu 90: [IMG] Cho hệ rời rạc có sơ đồ khối (hỏi nghiệm cực):
-*A. $0.8187$.
-B. $1$ và $0.8187$.
-C. $-0.8187$.
-D. $-2$.
-
-Câu 91: Phát biểu nào dưới đây là không đúng:
-A. Lựa chọn chu kì trích mẫu cần quan tâm đến tốc độ xử lý tính toán của thiết bị phần cứng.
-B. Lựa chọn chu kì trích mẫu cần quan tâm đến tín hiệu đầu vào.
-C. Lựa chọn chu kì trích mẫu cần quan tâm đến bản chất của quá trình biến đổi nhanh hay chậm.
-*D. Lựa chọn chu kì trích mẫu cần quan tâm đến tính ổn định của hệ.
-
-Câu 92: Cho hệ thống số có phương trình sai phân sau: $y(k + 3) + 2y(k + 2) + 2y(k + 1) + y(k) = 10r(k + 1) + 20r(k)$. Hàm truyền đạt của hệ trên là:
-A. $\frac{Y(z)}{R(z)} = \frac{-z^{-2}}{1 + 2z^{-1} + 2z^{-2} + z^{-3}}$.
-*B. $\frac{Y(z)}{R(z)} = \frac{z^{-2}(10 + 20z^{-1})}{1 + 2z^{-1} + 2z^{-2} + z^{-3}}$.
-C. $\frac{Y(z)}{R(z)} = \frac{2 + 2z}{1 + 2z^{-1} + 2z^{-2} + z^{-3}}$.
-
-Câu 93: Cho hệ mô tả bởi phương trình sai phân $y(n+2) - 7y(n+1) - y(n) = r(n+1) + 11r(n)$ (đề gốc: $y(n+2)-7y(n+1)-y(n)=r(n+1)-11r(n)$). Hàm truyền rời rạc của hệ là:
-A. $G(z) = \frac{Y(z)}{R(z)} = \frac{z^{-1}(1 - 11z^{-1})}{1 - 7z^{-1} + z^{-2}}$.
-B. $G(z) = \frac{Y(z)}{R(z)} = \frac{z^{-1}(1 - 11z^{-1})}{1 + 7z^{-1} + z^{-2}}$.
-*C. $G(z) = \frac{Y(z)}{R(z)} = \frac{z^{-1}(1 + 11z^{-1})}{1 - 7z^{-1} - z^{-2}}$.
-
-Câu 94: [IMG] Cho hệ thống điều khiển số có sơ đồ như hình dưới đây. Cho hệ có phương trình trạng thái là: $x_{k+1} = Gx_k + Hu_k$, $y_k = Cx_k$. Biết $G = \begin{bmatrix} 0 & 1 \\ -0.16 & -1 \end{bmatrix}; H = \begin{bmatrix} 0 \\ 1 \end{bmatrix}; K = \begin{bmatrix} 0.34 & -2 \end{bmatrix}; C = \begin{bmatrix} 1 & 0 \end{bmatrix}$. Hàm truyền đạt $G_k(z) = \frac{Y(z)}{R(z)}$ của hệ kín là:
-A. $G_k(z) = \frac{K_0}{z^2 - z - 0.5}$.
-*B. $G_k(z) = \frac{K_0}{z^2 - z + 0.5}$.
-C. $G_k(z) = \frac{K_0}{z^2 + z - 0.5}$.
-D. $G_k(z) = \frac{K_0}{z^2 + z + 0.5}$.
-
-Câu 95: Biến đổi z của $\cos(\omega n)u(n)$ được tính bằng công thức:
-A. $\frac{z(z - \cos\omega)}{z^2 + 2z\cos\omega + 1}$.
-B. $\frac{z(z + \cos\omega)}{z^2 + 2z\cos\omega + 1}$.
-C. $\frac{z(z + \cos\omega)}{z^2 - 2z\cos\omega + 1}$.
-*D. $\frac{z(z - \cos\omega)}{z^2 - 2z\cos\omega + 1}$.
-
-Câu 96: Biến đổi z của $y(n) = x(n + 2)u(n)$ là:
-A. $z^2X(z) + z^2x(0) + zx(1)$.
-*B. $z^2X(z) - z^2x(0) - zx(1)$.
-C. $z^2X(z) - z^2x(0) + zx(1)$.
-D. $z^2X(z) + z^2x(0) - zx(1)$.
-
-Câu 97: Cho bộ điều khiển PID liên tục: $G_{PID}(s) = 5 + \frac{1}{s} + 2s$. Bộ điều khiển PID số khi chu kì trích mẫu $T = 0.2\text{ s}$ là:
-A. $G_{PID}(z) = 5 + 0.1\frac{z - 1}{z + 1} + 10\frac{z - 1}{z}$.
-B. $G_{PID}(z) = 5 + 0.1\frac{z - 1}{z} + 10\frac{z + 1}{z - 1}$.
-*C. $G_{PID}(z) = 5 + 0.1\frac{z + 1}{z - 1} + 10\frac{z - 1}{z}$.
-
-Câu 98: Hệ thống có mô hình trạng thái: $x_{k+1} = \begin{bmatrix} 1/3 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 1 \end{bmatrix} x_k + \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix} u_k$ với $x = \begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}$, $y_k = \begin{bmatrix} 1 & 0 & 0 \end{bmatrix} x_k$. Nhận xét về tính ổn định của hệ:
-A. Hệ thống là ổn định.
-B. Hệ thống ổn định khi tín hiệu vào là hàm dirac.
-*C. Hệ biên giới ổn định.
-
-Câu 99: Phát biểu nào sau đây là đúng nhất:
-A. Hệ thống số được gọi là quan sát được nếu theo các số liệu không đo được ở đầu ra $y(k)$ ta có thể xác định được trạng thái $x(k)$ của nó.
-*B. Hệ thống số được gọi là quan sát được nếu theo các số liệu đã đo được ở đầu ra $y(k)$ ta có thể xác định được trạng thái $x(k)$ của nó.
-C. Hệ thống số được gọi là không quan sát được nếu theo các số liệu đã đo được ở đầu ra $y(k)$ ta có thể xác định được trạng thái $x(k)$ của nó.
-D. Hệ thống số được gọi là quan sát được nếu theo các số liệu đã đo được ở đầu ra $y(k)$ ta không thể xác định được trạng thái $x(k)$ của nó.
-
-Câu 100: [IMG] Cho hệ thống điều khiển có sơ đồ như hình. Hàm truyền hệ kín $G(z) = \frac{Y(z)}{R(z)}$ là:
-*A. $G(z) = \frac{K_0(0.02)(z+1)(z+0.32)}{z(z^2 - 1.2z + 0.52)}$.
-B. $G(z) = \frac{K_0(0.02)(z-1)(z+0.32)}{z(z^2 - 1.2z + 0.52)}$.
-C. $G(z) = \frac{K_0(0.02)(z+1)(z-0.32)}{z(z^2 + 1.2z + 0.52)}$.
-D. $G(z) = \frac{K_0(0.02)(z+1)}{z^2 - 1.2z + 0.52}$.
-
-Câu 101: [IMG] Cho sơ đồ khối hệ thống điều khiển số như hình. Tìm $G(z)$:
-*A. $G(z) = \frac{0.948}{z + 0.58}$.
-B. $G(z) = \frac{0.948}{z - 0.58}$.
-C. $G(z) = \frac{0.948}{z + 1}$.
-D. $G(z) = \frac{0.948}{0.368 - z}$.
-
-Câu 102: Độ quá điều chỉnh của hệ thống được xác định bởi công thức:
-*A. $\text{POT}(\%) = \frac{y_{max} - y_{xl}}{y_{xl}} \cdot 100\%$.
-B. $\text{POT}(\%) = \frac{y_{xl}}{y_{max} - y_{xl}} \cdot 100\%$.
-C. $\text{POT}(\%) = \frac{y_{xl}}{2y_{xl} - y_{max}} \cdot 100\%$.
-
-Câu 103: Cho hệ thống điều khiển số có phương trình sai phân $y(n) - 2y(n - 1) + y(n - 2) = x(n) - x(n - 1)$ có $x(n) = \delta(n)$ thì đáp ứng $y(n)$ của hệ tại $n = 3$ sẽ là:
-A. $0$.
-*B. $1$.
-C. $2$.
-D. $-1$.
-
-Câu 104: [IMG] Cho hệ thống điều khiển rời rạc có sơ đồ khối như hình vẽ: Với $G(s) = \frac{10}{s + 5}$, chu kỳ lấy mẫu $T = 0.1\text{ (s)}$. Hàm truyền kín của hệ là:
-*A. $G_k(z) = \frac{0.787}{z + 0.1805}$.
-B. $G_k(z) = \frac{0.787}{z - 0.1805}$.
-C. $G_k(z) = \frac{0.787}{z - 0.6065}$.
-D. $G_k(z) = \frac{0.393}{z + 0.1805}$.
-
-Câu 105: Để hệ thống ổn định thì bộ lọc phải có hệ số khuếch đại giảm ở:
-A. Lân cận $-\pi$ nên $\omega_{u0}$ và $\omega_{u\pi}$ cần phải lớn hơn $\omega_{-\pi}$.
-B. Lân cận $\pi$ nên $\omega_{u0}$ và $\omega_{u\pi}$ cần phải nhỏ hơn $\omega_{-\pi}$.
-*C. Lân cận $-\pi$ nên $\omega_{u0}$ và $\omega_{u\pi}$ cần phải nhỏ hơn $\omega_{-\pi}$.
-D. Lân cận $-\pi$ nên $\omega_{u0}$ và $\omega_{u\pi}$ cần phải nhỏ hơn $\omega_{\pi}$.
-
-Câu 106: [IMG] Cho hệ có sơ đồ khối. Hàm truyền đạt hệ hở sẽ có dạng:
-*A. $(1 - z^{-1})Z\left\{\frac{5}{s} - \frac{15}{s+2} + \frac{10}{s+3}\right\}$.
-B. $(1 - z^{-1})Z\left\{\frac{5}{s} + \frac{15}{s+2} - \frac{10}{s+3}\right\}$.
-C. $(1 + z^{-1})Z\left\{\frac{5}{s} - \frac{15}{s+2} + \frac{10}{s+3}\right\}$.
-D. $Z\left\{\frac{5}{s} - \frac{15}{s+2} + \frac{10}{s+3}\right\}$.
-
-Câu 107: Số nghiệm của đa thức $F(z) = 4z^3 - 8z^2 - z + 2$ nằm ngoài đường tròn đơn vị là bao nhiêu?
-A. $2$.
-B. $4$.
-*C. $1$.
-D. $3$.
-
-Câu 108: Khâu vi phân của hệ rời rạc hệ số vi phân là $2$, chu kỳ lấy mẫu $0.1\text{ (s)}$, hàm truyền đạt là:
-A. $G_D(z) = \frac{2}{0.1}(1 - z)$.
-*B. $G_D(z) = \frac{2}{0.1}(1 - z^{-1})$.
-C. $G_D(z) = \frac{0.1}{2}\frac{z}{z - 1}$.
-D. $G_D(z) = \frac{0.1}{2}\frac{z - 1}{z}$.
-
-Câu 109: Cho hệ thống điều khiển được mô tả bằng hệ phương trình trạng thái: $\begin{bmatrix} x_1(k+1) \\ x_2(k+1) \end{bmatrix} = \begin{bmatrix} 1 & 0.485 \\ -2 & 0.85 \end{bmatrix} \begin{bmatrix} x_1(k) \\ x_2(k) \end{bmatrix} + \begin{bmatrix} 0.0142 \\ 0.0245 \end{bmatrix} u(k)$, $y(k) = \begin{bmatrix} 1 & 0 \end{bmatrix} \begin{bmatrix} x_1(k) \\ x_2(k) \end{bmatrix}$. Kết luận nào là đúng:
-A. Hệ thống không điều khiển được hoàn toàn.
-B. Hệ thống không quan sát được.
-C. Hạng của ma trận quan sát được $\text{Rank}(M) = 3$.
-*D. Hệ thống quan sát được hoàn toàn.
-
-Câu 110: Biến đổi z của $y(n) = x(n + 2)u(n)$ là:
-A. $z^2X(z) + z^2x(0) + zx(1)$.
-*B. $z^2X(z) - z^2x(0) - zx(1)$.
-C. $z^2X(z) - z^2x(0) + zx(1)$.
-D. $z^2X(z) + z^2x(0) - zx(1)$.
-
-Câu 111: [IMG] Chọn đáp án đúng: Cho hệ điều khiển số có sơ đồ bên dưới, để hệ có nghiệm cực mong muốn là $z = 0.15$, thì chu kỳ trích mẫu $T$ phải bằng:
-*A. $0.1\text{ (s)}$.
-B. $0.15\text{ (s)}$.
-C. $0.7\text{ (s)}$.
-D. $0.01\text{ (s)}$.
-
-Câu 112: [IMG] Phương trình đặc tính của hệ hồi tiếp trạng thái là:
-A. $\det[zI + A_d + B_dK] = 0$.
-B. $\det[zI - A_d + B_dK] > 0$.
-C. $\det[zI - A_d - B_dK] = 0$.
-*D. $\det[zI - A_d + B_dK] = 0$.
-
-Câu 113: [IMG] Cho hệ thống điều khiển rời rạc có sơ đồ khối như hình vẽ: Với $G(s) = \frac{10}{s + 4}$; chu kỳ lấy mẫu $T = 0.1\text{ (s)}$. Giá trị xác lập của đáp ứng quá độ là:
-A. $y_{xl} = 0.414$.
-*B. $y_{xl} = 0.714$.
-C. $y_{xl} = 0.214$.
-D. $y_{xl} = 0.514$.
-
-Câu 114: [IMG] Biết rằng: $G_1(z) = Z\{G_1(s)\}$, $G_2(z) = Z\{G_2(s)\}$, $G_1G_2(z) = Z\{G_1(s)G_2(s)\}$, $G(z) = Z\{G(s)\}$, $GH(z) = Z\{G(s)H(s)\}$. Hai khâu nối tiếp không cách nhau bởi khâu lấy mẫu có hàm truyền $G(z)$ là:
-A. $G(z) = \frac{Y(z)}{R(z)} = G_1(z)G_2(z)$.
-B. $G(z) = \frac{Y(z)}{R(z)} = \frac{G(z)}{1 + G(z)}$.
-C. $G(z) = \frac{Y(z)}{R(z)} = \frac{G(z)}{1 + GH(z)}$.
-*D. $G(z) = \frac{Y(z)}{R(z)} = G_1G_2(z)$.
-
-Câu 115: Phát biểu nào sau đây là KHÔNG đúng:
-*A. Hệ thống điều khiển số nằm ở biên giới ổn định khi hệ có ít nhất 1 nghiệm cực là nghiệm ảo.
-B. Hệ thống sẽ không ổn định nếu có một nghiệm nào đó nằm ngoài vòng tròn đơn vị.
-C. Trên mặt phẳng Z, hệ thống sẽ ổn định khi tất cả các nghiệm số của phương trình đặc tính phân bố bên trong vòng tròn đơn vị.
-D. Vòng tròn đơn vị là biên giới ổn định trên mặt phẳng Z.
-
-Câu 116: Kết luận nào về ưu điểm của hệ điều khiển số dưới đây là không chính xác:
-A. Có khả năng tái lập trình.
-B. Nhỏ gọn, tốn ít năng lượng.
-*C. Tốc độ xử lý, tính toán không bị giới hạn.
-D. Giá thành rẻ.
-
-Câu 117: Chọn đáp án đúng: Cho hệ thống có hàm truyền $G(z) = \frac{0.1}{z^2 - 1.3z + 0.4} = \frac{Y(z)}{R(z)}$, khi tín hiệu đầu vào là $r(k) = \delta(k)$ (điều kiện ban đầu bằng 0), thì chuỗi giá trị đầu ra $y(k)$ là:
-A. $y(k) = \{0; 0; 0.1; 0.23; 0.359; ...\}$.
-B. $y(k) = \{0; 0.1; 0.13; 0.129; 0.1157; ...\}$.
-C. $y(k) = \{0; 0; 0.23; 0.359; 0.4747; ...\}$.
-*D. $y(k) = \{0; 0; 0.1; 0.13; 0.129; 0.1157; ...\}$.
-
-Câu 118: [IMG] Cho hệ điều khiển có sơ đồ khối sau, hỏi sai số xác lập của hệ là:
-A. $\infty$.
-B. Kết quả khác.
-*C. $2/51$.
-D. $0$.
-
-Câu 119: Trong thiết kế bộ điều khiển PID số, thành phần tích phân (I) của bộ điều khiển có tác dụng chính là gì?
-A. Tăng độ ổn định của hệ thống.
-*B. Xóa bỏ sai số xác lập (steady-state error).
-C. Cải thiện độ nhạy của hệ thống đối với nhiễu đầu vào.
-D. Giảm độ vọt lố (overshoot) của hệ thống.
-
-Câu 120: Phương trình đặc trưng của hệ hồi tiếp trạng thái là: $\det(zI - A_c) = \det\begin{bmatrix} z - (2.5 - k_1) & -1 \\ 1 + k_2 & z \end{bmatrix} = 0$. Bộ hồi tiếp có 2 nghiệm cực là $0.5$ khi:
-A. $k_1 = 1.63; k_2 = 0.5$.
-B. $k_1 = 1.91; k_2 = 0.7$.
-C. $k_1 = 1.52; k_2 = 1.3$.
-*D. $k_1 = 1.5; k_2 = -0.75$.
-
-Câu 121: Cho $F(z) = \frac{10z}{(z - 1)(z - 0.5)}$ thì:
-*A. $f(k) = 20(1(k) - (0.5)^k)$.
-B. $f(k) = 20((0.5)^k - 1(k))$.
-C. $f(k) = 10(1(k) - (0.5)^k)$.
-
-Câu 122: Cho hệ thống số có phương trình trạng thái sau: $x(k+1) = A_dx(k) + B_dr(k)$, $y(k) = C_dx(k)$. Trong đó: $A_d = \begin{bmatrix} 0 & 1 \\ -0.7 & -1.7 \end{bmatrix}, B_d = \begin{bmatrix} 0 \\ 2 \end{bmatrix}, C_d = \begin{bmatrix} 1 & 0 \end{bmatrix}$. Hàm truyền đạt của hệ là:
-*A. $G(z) = \frac{2}{z^2 + 1.7z + 0.7}$.
-B. $G(z) = \frac{2}{z^2 - 1.7z + 0.7}$.
-C. $G(z) = \frac{2z}{z^2 + 1.7z + 0.7}$.
-D. $G(z) = \frac{1}{z^2 + 1.7z + 0.7}$.
-
-Câu 123: [IMG] Xét hệ điều khiển số có sơ đồ cấu trúc như hình sau: Khi $K = 9$ hệ thống có ổn định không?
-*A. Hệ ổn định.
-B. Hệ không ổn định.
-C. Hệ ở biên giới ổn định.
-D. Không đủ dữ kiện để kết luận.
-
-Câu 124: Cho hệ thống điều khiển số có phương trình sai phân: $c(k) - 1.518c(k-1) + 0.643c(k-2) = 0.042r(k-1) + 0.036r(k-2)$. Với điều kiện ban đầu $c(-1) = c(-2) = 0, r(-1) = r(-2) = 0$. Đáp ứng đầu ra tại $k = 2$ với đầu vào là hàm nấc đơn vị là:
-A. $0.042$.
-B. $0.106$.
-*C. $0.142$.
-
-Câu 125: Cho bộ điều khiển PID liên tục: $G_{PID}(s) = 5 + \frac{1}{s} + 2s$. Bộ điều khiển PID số khi chu kỳ trích mẫu $T = 0.2\text{ s}$ là (theo đáp án ngân hàng đề):
-A. $G_{PID}(z) = 2 + 0.1\frac{z - 1}{z} + 10\frac{z + 1}{z - 1}$.
-B. $G_{PID}(z) = 5 + 0.1\frac{z - 1}{z + 1} + 10\frac{z - 1}{z}$.
-*C. $G_{PID}(z) = 2 + 0.1\frac{z + 1}{z - 1} + 10\frac{z - 1}{z}$.
-
-Câu 126: Cho hàm truyền của hệ thống hở được cho bởi: $\frac{e^{-2s}}{1 + 15s}$. Biết $T = 1\text{ (s)}, k = 5$. Hàm truyền Dead-beat của hệ là:
-A. $D(z) = \frac{1 - 0.2355z^{-1}}{0.0745z^{-3}} \cdot \frac{z^{-3}}{1 - z^{-5}}$.
-B. $D(z) = \frac{1 - 0.5355z^{-1}}{0.0545z^{-3}} \cdot \frac{1 - z^{-3}}{z^{-5}}$.
-*C. $D(z) = \frac{1 - 0.935z^{-1}}{0.064z^{-3}} \cdot \frac{z^{-3}}{1 - z^{-5}}$.
-
-Câu 127: Chuỗi $x(k)$ biến đổi Z ngược của hàm $X(z) = \frac{z}{z^2 - 3z + 6}$ là:
-A. $X(k) = \{1, 3, 5, 15, 23, ...\}$.
-B. $X(k) = \{1, 3, 5, 9, 22, ...\}$.
-*C. $X(k) = \{1, 3, 3, -9, 9, ...\}$.
-D. $X(k) = \{1, 3, 5, 3, 15, ...\}$.
-
-Câu 128: [IMG] Chọn đáp án đúng: Cho hệ điều khiển số có sơ đồ bên dưới, để hệ có nghiệm cực mong muốn là $z_{1,2} = 0.2 \pm j0.4$, thì tham số bộ điều khiển là: Biết $Z\left\{\frac{1 - e^{-Ts}}{s} \cdot \frac{60}{s+12}\right\} = \frac{3.494}{z - 0.3012}$.
-*A. $K_p = 0.257; K_I = 2.03$.
-B. $K_p = 0.527; K_I = 2.03$.
-C. $K_p = 0.257; K_I = 1.03$.
-D. $K_p = 0.157; K_I = 3.02$.
-
-Câu 129: [IMG] Cho sơ đồ khối của hệ kín ở hình trên. Biết $T = 1\text{ (s)}$. Xét tính ổn định của hệ:
-*A. Hệ thống không ổn định.
-B. Hệ thống ổn định.
-C. Hệ thống ở biên giới ổn định.
-D. Không xác định được tính ổn định.
-
-Câu 130: [IMG] Cho hệ thống điều khiển có sơ đồ như hình: Biết $G(s) = \frac{2}{s + 5}$, thì hàm truyền đạt xung $G(z)$ của hệ thống (phần qua ZOH và khâu liên tục) là:
-*A. $G(z) = \frac{0.156}{z - 0.61}$.
-B. $G(z) = \frac{0.156}{z + 0.61}$.
-C. $G(z) = \frac{0.312}{z - 0.61}$.
-D. $G(z) = \frac{0.156}{z - 0.39}$.
-
-Câu 131: Đáp ứng đầu ra của hệ có hàm truyền kín là $G(z) = \frac{C(z)}{R(z)} = \frac{z^2 + 3}{2z^3 + z^2 + 5z + 4}$:
-A. $c(k) = 0.988c(k + 1) - 0.512c(k + 2) + 0.313r(k + 1) + 0.211r(k + 2)$.
-B. $c(k + 2) = 0.988c(k - 1) - 0.512c(k) + 0.313r(k - 1) + 0.211r(k)$.
-C. $c(k + 1) = 0.988c(k - 1) + 0.512c(k) - 0.313r(k - 1) - 0.211r(k)$.
-*D. $c(k) = -0.5c(k - 1) - 2.5c(k - 2) - 2c(k - 3) + 0.5r(k - 1) + 1.5r(k - 3)$.
-
-Câu 132: [IMG] Cho hệ rời rạc có sơ đồ khối (hỏi nghiệm cực):
-A. $-2$.
-*B. $0.8187$.
-C. $1$ và $0.8187$.
-D. $-0.8187$.
-
-Câu 133: Cho bộ điều khiển PID liên tục $G_{PID}(s) = 100 + \frac{5}{s} + 2s$, với chu kỳ trích mẫu $0.2\text{ (s)}$, hàm truyền bộ PID số tương ứng là:
-A. Kết quả khác.
-*B. $G_{PID}(z) = 100 + \frac{z}{z - 1} + 10\frac{z - 1}{z}$.
-C. $G_{PID}(z) = 100 + \frac{z - 1}{z} + 10\frac{z}{z - 1}$.
-
-Câu 134: Cho hệ mô tả bởi phương trình sai phân $y(n) - 2y(n-1) + y(n-2) = x(n) - x(n-1)$, có $y(n) = 0$ với mọi $n < 0$ và tín hiệu vào $x(n) = 1(n)$, đáp ứng ra $y(n)$ sẽ là:
-A. $y(n) = (n + 1)\cdot 1(n + 1)$.
-*B. $y(n) = (n + 1)\cdot 1(n)$.
-C. $y(n) = (n - 1)\cdot 1(n)$.
-D. $y(n) = n\cdot 1(n)$.
-
-Câu 135: Tính chất của nghiệm của phương trình sai phân thuần nhất: $a_0c(k + n) + a_1c(k + n - 1) + a_2c(k + n - 2) + \dots + a_nc(k) = 0$ được xác định dựa vào nghiệm của phương trình đặc tính nào?
-A. $a_0z^n - a_1z^{n-1} - a_2z^{n-2} - \dots - a_n = 0$.
-*B. $a_0z^n + a_1z^{n-1} + a_2z^{n-2} + \dots + a_n = 0$.
-C. $C_1z_1^n + C_2z_2^n + \dots + C_nz_n^n = 0$.
-
-Câu 136: Với giá trị nào của $K$ thì hệ có phương trình đặc trưng sau ổn định: $1 + G(z) = 1 + \frac{K(0.2z + 0.5)}{z^2 - 1.2z + 0.2} = 0$
-A. $0.82 < K < 2.5$.
-B. $0.78 < K < 3.1$.
-C. $0.5 < K < 4.2$.
-*D. $0.285 < K < 2$.
-
-Câu 137: [IMG] Cho hệ thống có sơ đồ: Với chu kỳ trích mẫu $T = 0.1\text{ (s)}$, đáp ứng đầu ra của hệ là:
-*A. $Y(z) = \frac{5z(z+1)}{(z-1)^2}$.
-B. $Y(z) = \frac{5z(z-1)}{(z+1)^2}$.
-C. $Y(z) = \frac{5(z+1)}{(z-1)^2}$.
-D. $Y(z) = \frac{z(z+1)}{(z-1)^2}$.
-
-Câu 138: Khâu vi phân của hệ rời rạc hệ số vi phân là $2$, chu kì lấy mẫu $0.1\text{ (s)}$, hàm truyền đạt là:
-A. $G_D(z) = \frac{2}{0.1}(1 - z)$.
-*B. $G_D(z) = \frac{2}{0.1}(1 - z^{-1})$.
-C. $G_D(z) = \frac{0.1}{2}\frac{z}{z - 1}$.
-D. $G_D(z) = \frac{0.1}{2}\frac{z - 1}{z}$.
-
-Câu 139: Phát biểu nào sau đây là đúng nhất:
-A. Hệ thống số được gọi là điều khiển được nếu ta tìm được vectơ điều khiển $U(k)$ để chuyển hệ thống từ trạng thái ban đầu bất kỳ đến trạng thái cuối bất kỳ trong một khoảng thời gian không giới hạn.
-B. Hệ thống số được gọi là điều khiển được nếu ta tìm được vectơ điều khiển $U(k)$ để chuyển hệ thống từ trạng thái cuối bất kỳ đến trạng thái ban đầu bất kỳ trong một khoảng thời gian giới hạn.
-*C. Hệ thống số được gọi là điều khiển được nếu ta tìm được vectơ điều khiển $U(k)$ để chuyển hệ thống từ trạng thái ban đầu bất kỳ đến trạng thái cuối bất kỳ trong một khoảng thời gian giới hạn.
-D. Hệ thống số được gọi là không điều khiển được nếu ta tìm được vectơ điều khiển $U(k)$ để chuyển hệ thống từ trạng thái ban đầu bất kỳ đến trạng thái cuối bất kỳ trong một khoảng thời gian giới hạn.
-
-Câu 140: [IMG] Cho hệ thống có sơ đồ khối sau. Phương trình của hệ thống là:
-A. $D(z) = \frac{1 + 2z^{-1} + 7z^{-2}}{1 + 2z^{-1} + 5z^{-2}}$.
-B. $D(z) = \frac{1 - 2z^{-1} - 6z^{-2}}{1 + 2z^{-1} + 5z^{-2}}$.
-C. $D(z) = \frac{1 + 2z^{-1} + 5z^{-2}}{1 + 6z^{-1} + 2z^{-2}}$.
-*D. $D(z) = \frac{1 + 2z^{-1} + 6z^{-2}}{1 + 2z^{-1} + 5z^{-2}}$.
-
-Câu 141: Cho hệ thống số có phương trình trạng thái sau: $x(k+1) = A_dx(k) + B_dr(k)$, $y(k) = C_dx(k)$. Trong đó: $A_d = \begin{bmatrix} 0 & 1 \\ -0.7 & -1.7 \end{bmatrix}; B_d = \begin{bmatrix} 0 \\ 2 \end{bmatrix}; C_d = \begin{bmatrix} 1 & 0 \end{bmatrix}$. Hàm truyền đạt của hệ là:
-*A. $G(z) = \frac{2}{z^2 + 1.7z + 0.7}$.
-B. $G(z) = \frac{5}{z^2 + 1.7z - 0.7}$.
-C. $G(z) = \frac{2}{z^2 - 1.7z + 0.7}$.
-D. $G(z) = \frac{2}{z^2 - 2.7z + 0.7}$.
-
-Câu 142: Bộ điều khiển PD rời rạc có hệ số khuếch đại là $2$, hệ số vi phân là $1.5$, chu kì lấy mẫu $1\text{ (s)}$, hàm truyền đạt là:
-A. $G_{PD}(z) = 2 + 1.5\frac{z - 1}{z + 1}$.
-*B. $G_{PD}(z) = 2 + 1.5\frac{z - 1}{z}$.
-C. $G_{PD}(z) = 2 + 1.5\frac{1}{z + 1}$.
-
-Câu 143: [IMG] Chọn đáp án đúng: Cho hệ điều khiển rời rạc có sơ đồ khối. Phương trình đặc trưng của hệ là:
-*A. $\det(zI - A_d + B_dK) = 0$.
-B. $\det(zI + A_d + B_dK) = 0$.
-C. $\det(zI - A_d - B_dK) = 0$.
-D. $\det(zI - A_d + B_dK) > 0$.
-
-Câu 144: Tìm dãy số $x[n]$ có biến đổi z là: $X(z) = \frac{1}{1 - az^{-1}} = \frac{z}{z - a}$ với miền hội tụ $|z| < a$.
-*A. $x[n] = -a^n u[-n - 1]$.
-B. $x[n] = -a^n u[n]$.
-C. $x[n] = a^n u[n]$.
-
-Câu 145: [IMG] Cho hệ thống điều khiển có sơ đồ khối như hình: Biết $G(s) = \frac{2}{s + 5}$, giá trị xác lập của đáp ứng khi tín hiệu vào là hàm dốc đơn vị (hoặc nấc đơn vị theo đề gốc) là:
-*A. $y_{xl} \approx 0.286$.
-B. $y_{xl} \approx 0.572$.
-C. $y_{xl} \approx 0.143$.
-D. $y_{xl} = 0$.
-
-Câu 146: Hệ điều khiển số có cặp cực quyết định là: $z_{1,2}^* = 0.759 \pm j0.2587 = 0.8019\angle 0.3285$. Độ vọt lố (POT) của hệ là:
-A. $15.43\%$.
-*B. $12.11\%$.
-C. $13.63\%$.
-D. $8.51\%$.
-
-Câu 147: Xét hệ thống có hàm truyền đạt: $G(z) = \frac{z + 3}{z(z + 1)(z - 1)}$. Nhận xét về tính ổn định của hệ:
-A. Hệ thống ổn định khi tín hiệu vào là hàm nấc đơn vị.
-B. Hệ thống ổn định.
-C. Hệ thống không ổn định.
-*D. Hệ thống ở biên giới ổn định.
-
-Câu 148: Cho hệ mô tả bởi phương trình sai phân: $y(n + 2) - 7y(n + 1) - y(n) = r(n + 1) - 11r(n)$. Hàm truyền rời rạc của hệ là (theo đáp án ngân hàng đề):
-A. $G(z) = \frac{Y(z)}{R(z)} = \frac{z^{-1}(1 - 11z^{-1})}{1 - 7z^{-1} + z^{-2}}$.
-B. $G(z) = \frac{Y(z)}{R(z)} = \frac{z^{-1}(1 - 11z^{-1})}{1 + 7z^{-1} + z^{-2}}$.
-*C. $G(z) = \frac{Y(z)}{R(z)} = \frac{z^{-1}(1 + 11z^{-1})}{1 - 7z^{-1} - z^{-2}}$.
-
-Câu 149: [IMG] Cho hệ thống điều khiển có sơ đồ như hình. Đáp ứng xác lập của hệ kín khi tín hiệu vào là hàm nấc đơn vị là:
-*A. $y_{xl} = 0.165K_0$.
-B. $y_{xl} = 0.33K_0$.
-C. $y_{xl} = 0.165$.
-D. $y_{xl} = 0$.
-
-Câu 150: Cho hệ thống số có phương trình sai phân sau: $y(k + 3) + 2y(k + 2) + 2y(k + 1) + y(k) = 10r(k + 1) + 20r(k)$. Hàm truyền đạt của hệ trên là:
-A. $\frac{Y(z)}{R(z)} = \frac{-z^{-2}}{1 + 2z^{-1} + 2z^{-2} + z^{-3}}$.
-*B. $\frac{Y(z)}{R(z)} = \frac{z^{-2}(10 + 20z^{-1})}{1 + 2z^{-1} + 2z^{-2} + z^{-3}}$.
-C. $\frac{Y(z)}{R(z)} = \frac{2 + 2z}{1 + 2z^{-1} + 2z^{-2} + z^{-3}}$.
-
-Câu 151: Hàm truyền của bộ điều khiển PD rời rạc là:
-*A. $G_{PD}(z) = K_p + \frac{K_d}{T}\frac{z - 1}{z}$.
-B. $G_{PD}(z) = K_p - \frac{T}{K_d}\frac{z - 1}{z}$.
-C. $G_{PD}(z) = K_p + \frac{T}{K_d}\frac{z - 1}{z}$.
-
-Câu 152: Với giá trị nào của $K$ thì hệ có phương trình đặc trưng sau ổn định: $1 + G(z) = 1 + \frac{K(0.2z + 0.5)}{z^2 - 1.2z + 0.2} = 0$
-A. $0.5 < K < 4.2$.
-*B. $0.285 < K < 2$.
-C. $0.78 < K < 3.1$.
-D. $0.82 < K < 2.5$.
-
-Câu 153: Điều kiện này để đảm bảo cho hệ thống điều khiển số như thế nào: $\lim_{n \to \infty} y_0(nT) = 0$ với $y_0(nT)$ là nghiệm tổng quát của phương trình sai phân thuần nhất.
-A. Hệ thống điều khiển số quan sát được.
-B. Hệ thống điều khiển số không ổn định.
-*C. Hệ thống điều khiển số ổn định.
-
-Câu 154: Khi thiết kế bộ điều khiển trễ pha, nếu yêu cầu về sai số xác lập cho dưới dạng hệ số vị trí $K_p = 9.9$ và hệ số vị trí yêu cầu $K_p^* = 100$ thì hệ số suy giảm $\beta$ là:
-A. $0.11$.
-B. $1.11$.
-*C. $0.099$.
-D. $0.99$.
-
-Câu 155: Cho hệ thống rời rạc có phương trình đặc tính: $5z^3 + 2z^2 + 3z + 2 = 0$. Xét tính ổn định của hệ thống trên.
-A. Hệ không ổn định.
-B. Hệ thống liên tục.
-C. Hệ thống bất biến.
-*D. Hệ ổn định.
-
-Câu 156: Cho hệ mô tả bởi phương trình sai phân: $y(n) - 2y(n - 1) + y(n - 2) = x(n) - x(n - 1)$ có $y(n) = 0$ với mọi giá trị $n < 0$. Nếu $x(n) = 1(n)$ thì đáp ứng $y(n)$ sẽ là:
-*A. $y(n) = (n + 1)\cdot 1(n)$.
-B. $y(n) = (n - 1)\cdot 1(n)$.
-C. $y(n) = n\cdot 1(n)$.
-D. $y(n) = (n + 1)\cdot 1(n + 1)$.
-
-Câu 157: Đâu không phải là ưu điểm của hệ thống điều khiển số:
-A. Bộ điều khiển có khả năng triệt tiêu sai số.
-B. Bộ điều khiển làm giảm thời gian quá độ của hệ.
-C. Bộ điều khiển làm nhanh đáp ứng của hệ.
-*D. Bộ điều khiển có thời gian hiệu chỉnh hữu hạn.
-
-Câu 158: Chuỗi $x(k)$ biến đổi Z ngược của hàm $X(z) = \frac{z}{z^2 - 3z + 6}$ là:
-A. $x(k) = \{1, 3, 5, 15, 23, ...\}$.
-B. $x(k) = \{1, 3, 5, 9, 22, ...\}$.
-*C. $x(k) = \{1, 3, 3, -9, 9, ...\}$.
-D. $x(k) = \{1, 3, 5, 3, 15, ...\}$.
-
-Câu 159: Cho hệ thống số có phương trình trạng thái sau: $x(k+1) = A_dx(k) + B_dr(k)$, $y(k) = C_dx(k)$. Trong đó: $A_d = \begin{bmatrix} 0 & 1 \\ -1.7 & -0.2 \end{bmatrix}, B_d = \begin{bmatrix} 0 \\ 2 \end{bmatrix}, C_d = \begin{bmatrix} 1 & 0 \end{bmatrix}$. Hàm truyền đạt của hệ là:
-A. $G(z) = \frac{5}{z^2 + 0.2z - 0.7}$.
-*B. $G(z) = \frac{2}{z^2 - 0.2z + 1.7}$.
-C. $G(z) = \frac{2}{z^2 - 0.2z - 1.7}$.
-D. $G(z) = \frac{2}{z^2 + 0.2z - 1.7}$.
-
-Câu 160: Phát biểu nào sau đây là đúng nhất:
-A. Hệ thống số được gọi là không điều khiển được nếu ta tìm được vecto điều khiển $U(k)$ để chuyển hệ thống từ trạng thái ban đầu bất kỳ đến trạng thái cuối bất kỳ trong một khoảng thời gian giới hạn.
-B. Hệ thống số được gọi là điều khiển được nếu ta tìm được vecto điều khiển $U(k)$ để chuyển hệ thống từ trạng thái cuối bất kỳ đến trạng thái ban đầu bất kỳ trong một khoảng thời gian giới hạn.
-C. Hệ thống số được gọi là điều khiển được nếu ta tìm được vecto điều khiển $U(k)$ để chuyển hệ thống từ trạng thái ban đầu bất kỳ đến trạng thái cuối bất kỳ trong một khoảng thời gian không giới hạn.
-*D. Hệ thống số được gọi là điều khiển được nếu ta tìm được vecto điều khiển $U(k)$ để chuyển hệ thống từ trạng thái ban đầu bất kỳ đến trạng thái cuối bất kỳ trong một khoảng thời gian giới hạn.
-
-Câu 161: [IMG] Cho hệ thống điều khiển rời rạc có sơ đồ khối như hình vẽ: Với $G(s) = \frac{10}{s + 7}$, chu kỳ lấy mẫu $T = 0.2\text{ (s)}$. Hàm truyền kín của hệ là:
-A. $G_k(z) = \frac{2.057}{z + 0.8797}$.
-*B. $G_k(z) = \frac{1.076}{z + 0.8297}$.
-C. $G_k(z) = \frac{5.022}{z + 0.8897}$.
-D. $G_k(z) = \frac{4.022}{z + 0.8897}$.
-
-Câu 162: Cho hệ thống số có phương trình sai phân sau: $y(k + 3) - 2y(k + 2) - 5y(k + 1) + 3y(k) = 2r(k + 2) + 2r(k + 1) + r(k)$. Hàm truyền đạt của hệ là:
-A. $\frac{Y(z)}{R(z)} = \frac{z^{-2}(2 + z^{-2} + z)}{2 - 2z^{-1} - 5z^{-2} + 3z^{-3}}$.
-*B. $\frac{Y(z)}{R(z)} = \frac{z^{-1}(2 + 2z^{-1} + z^{-2})}{1 - 2z^{-1} - 5z^{-2} + 3z^{-3}}$.
-C. $\frac{Y(z)}{R(z)} = \frac{2 + 2z^{-1} + z^{-2}}{1 + 2z^{-1} - 5z^{-2} + 3z^{-3}}$.
-D. $\frac{Y(z)}{R(z)} = \frac{2z^{-1}}{2 + 2z^{-1} - 5z^{-2} + 3z^{-3}}$.
-
-Câu 163: Chuỗi $x(k)$ biến đổi Z ngược của hàm $X(z) = \frac{z^2 + z}{z^2 - 3z + 5}$ là:
-*A. $X(k) = \{1, 4, 7, 1, -32, -105, ...\}$.
-B. $X(k) = \{1, 4, 7, 2, -32, -25\}$.
-C. $X(k) = \{1, 4, 7, 15, -32, -25\}$.
-D. $X(k) = \{1, 4, 7, 8, -32, -125\}$.
-
-Câu 164: [IMG] Cho hệ thống rời rạc như hình vẽ: Hãy tính $K = [k_1\ k_2]$ sao cho hệ kín có cặp cực phức mong muốn $z_{1,2} = 0.47 \pm j0.32$. Biết $A_d = \begin{bmatrix} 2 & 0.3 \\ 0 & 0.3 \end{bmatrix}, B_d = \begin{bmatrix} 0.09 \\ 0.3 \end{bmatrix}, C_d = \begin{bmatrix} 10 & 0 \end{bmatrix}$.
-A. $K = [17.04\ \ 1.81]$.
-B. $K = [21.04\ \ 1.81]$.
-*C. $K = [9.04\ \ 1.81]$.
-D. $K = [15.04\ \ 0]$.
-
-Câu 165: [IMG] Cho hệ thống điều khiển số có sơ đồ như hình dưới đây. Hàm truyền nhiễu $D(z) = \frac{C(z)}{N(z)}$ là:
-A. $D(z) = \frac{G(z)}{1 + G_DG(z)}$.
-*B. $D(z) = \frac{G(z)}{1 + G_D(z)G(z)}$.
-C. $D(z) = \frac{G(z)}{1 - G_D(z)G(z)}$.
-D. $D(z) = \frac{G(z)}{1 - G_DG(z)}$.
-
-Câu 166: Cho chuỗi $x(n)$ với biến đổi z: $X(z) = \frac{1}{1 - 1.5z^{-1} + 0.5z^{-2}}$. Giá trị của $x(n)$ tại $n = 2$ là:
-A. $1$.
-B. $0.5$.
-C. $1.5$.
-*D. $1.75$.
-
-Câu 167: Biến đổi z của $\delta(n + 3)$ là:
-A. $1$.
-B. $z^2$.
-C. $z$.
-*D. $z^3$.
-
-Câu 168: Cho hệ có hàm truyền $G(z) = \frac{10}{z - 0.5}$ và tín hiệu đầu vào là hàm $1(k)$, đáp ứng đầu ra $y(k)$ là:
-A. $y(k) = 10 \cdot 1(k) \cdot (0.5^k)$.
-B. $y(k) = 10 \cdot 1(k)(1 - 0.5^k)$.
-*C. $y(k) = 20 \cdot 1(k)(1 - 0.5^k)$.
-D. Kết quả khác.
-
-Câu 169: Hàm truyền nào dưới đây mô tả luật điều khiển vi phân rời rạc:
-A. $\frac{K}{T}\frac{1}{z - 1}$.
-*B. $\frac{K}{T}\frac{z - 1}{z}$.
-C. $\frac{K}{T}\frac{z + 1}{2(z - 1)}$.
-D. $\frac{K}{T}\frac{z}{z - 1}$.
-
-Câu 170: Bộ điều khiển $G_c(z)$ có phương trình giữa tín hiệu vào và tín hiệu ra như sau: $u(k) = 2e(k) - 5e(k - 1)$. Suy ra $G_c(z)$:
-A. $G_c(z) = 12 + 5z^{-1}$.
-*B. $G_c(z) = 2 - 5z^{-1}$.
-C. $G_c(z) = 12 - 5z^{-1}$.
-D. $G_c(z) = 2 + 20z^{-1}$.
-
-Câu 171: Cho hệ thống điều khiển được mô tả bằng hệ phương trình trạng thái: $\begin{bmatrix} x_1(k+1) \\ x_2(k+1) \end{bmatrix} = \begin{bmatrix} 1 & -0.624 \\ -1 & 0.385 \end{bmatrix} \begin{bmatrix} x_1(k) \\ x_2(k) \end{bmatrix} + \begin{bmatrix} 0.1608 \\ 0.1821 \end{bmatrix} u(k)$, $y(k) = \begin{bmatrix} 1 & 1 \end{bmatrix} \begin{bmatrix} x_1(k) \\ x_2(k) \end{bmatrix}$. Kết luận nào là đúng:
-A. Hạng của ma trận điều khiển được $\text{Rank}(M) = 3$.
-B. Hệ thống không quan sát được.
-C. Hệ thống không điều khiển được hoàn toàn.
-*D. Hệ thống điều khiển được hoàn toàn.
-
-Câu 172: [IMG] Cho hệ thống rời rạc như hình vẽ: Hãy tính $K = [k_1\ k_2]$ sao cho hệ kín có cặp cực phức mong muốn $z_{1,2} = 0.57 \pm j0.32$. Biết $A_d = \begin{bmatrix} 2 & 0.3 \\ 0 & 0.3 \end{bmatrix}, B_d = \begin{bmatrix} 0.09 \\ 0.3 \end{bmatrix}, C_d = \begin{bmatrix} 10 & 0 \end{bmatrix}$.
-A. $K = [14.7\ \ 1.2]$.
-B. $K = [10.7\ \ 1.2]$.
-*C. $K = [8.7\ \ 1.2]$.
-D. $K = [4.7\ \ 0]$.
-
-Câu 173: [IMG] Các tín hiệu trong sơ đồ dưới đây, tín hiệu nào là rời rạc:
-*A. $e^*, u$.
-B. $e^*, u^*$.
-C. $e, u^*$.
-D. $e, u$.
-
-Câu 174: Khâu hiệu chỉnh có hàm truyền đạt: $G_c(z) = 4.3\frac{z + 2.4}{z + 4.1}$
-*A. Khâu sớm pha.
-B. Khâu bậc 2.
-C. Khâu trễ pha.
-D. Khâu bậc 0.
-
-Câu 175: [IMG] Cho hệ thống điều khiển số có sơ đồ như hình dưới đây (đề gốc ghi câu hỏi về ma trận trạng thái $A_d$):
-A. $A_d = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ -0.2 & -0.4 & -0.1 \end{bmatrix}$.
-B. $A_d = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ -0.4 & -5 & -1 \end{bmatrix}$.
-C. $A_d = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0.1 & 0.4 & 0.2 \end{bmatrix}$.
-*D. $A_d = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0.2 & 0.4 & 0.1 \end{bmatrix}$.
-
-Câu 176: Khâu trễ pha (phase lag compensator) được sử dụng trong thiết kế hệ thống điều khiển có tác dụng gì?
-A. Tăng độ ổn định của hệ thống, đồng thời cải thiện tốc độ đáp ứng.
-*B. Tăng độ ổn định và giảm tốc độ phản hồi của hệ thống.
-C. Tăng độ ổn định và tăng tốc độ phản hồi của hệ thống.
-D. Tăng tốc độ phản hồi của hệ thống bằng cách tăng hệ số khuếch đại.
-
-Câu 177: [IMG] Cho hệ thống điều khiển số có sơ đồ như hình dưới đây. Biết đối tượng có phương trình trạng thái là $x_{k+1} = Gx_k + Hu_k$, $y_k = Cx_k$. Hàm truyền đạt $G_k(z) = \frac{Y(z)}{R(z)}$ của hệ kín là:
-*A. $G_k(z) = C(zI - (G - HK))^{-1}(HK_0)$.
-B. $G_k(z) = C(zI - (G - HK))^{-1}(H)$.
-C. $G_k(z) = C(zI - G)^{-1}(HK_0)$.
-
-Câu 178: Hệ thống ổn định là:
-A. Tín hiệu vào bị chặn.
-B. Tín hiệu vào bị chặn và tín hiệu ra không bị chặn.
-*C. Nếu tín hiệu vào bị chặn thì tín hiệu ra cũng bị chặn.
-D. Tín hiệu ra bị chặn.
-
-Câu 179: [IMG] Cho hệ điều khiển có sơ đồ như hình vẽ. Ma trận $A_d$ của hệ rời rạc là:
-A. $A_d = \begin{bmatrix} 0 & 0.905 \\ 0.095 & 1 \end{bmatrix}$.
-*B. $A_d = \begin{bmatrix} 1 & 0.095 \\ 0 & 0.905 \end{bmatrix}$.
-C. $A_d = \begin{bmatrix} 1 & 0.905 \\ 0.095 & 2.1 \end{bmatrix}$.
-D. $A_d = \begin{bmatrix} 0 & 0.905 \\ 1 & 0.905 \end{bmatrix}$.
-
-Câu 180: Cho hệ thống điều khiển số có hàm truyền đạt kín là: $Y(z) = \frac{z}{z - 1} \cdot \frac{0.1}{z^2 - 1.3z + 0.4}$ ($T = 1\text{ s}$). Nhận thấy tại $k = 15$ thì sai số xác lập của hệ bằng $5\%$ và ổn định. Tính thời gian quá độ của hệ.
-A. $20\text{ (s)}$.
-B. $25\text{ (s)}$.
-*C. $15\text{ (s)}$.
-D. $1.5\text{ (s)}$.
-
-Câu 181: Điều kiện của hàm truyền đạt của khâu rời rạc khâu sớm pha $G_c(z) = K_c\frac{z + z_c}{z + p_c}$ thì:
-A. $z_c = p_c ; |z_c| < 1 ; |p_c| < 1$.
-*B. $z_c < p_c ; |z_c| < 1 ; |p_c| < 1$.
-C. $z_c > p_c ; |z_c| > 1 ; |p_c| < 1$.
-D. $z_c > p_c ; |z_c| < 1 ; |p_c| < 1$.
-
-Câu 182: [IMG] Cho hệ điều khiển vòng kín có sơ đồ khối sau, hỏi sai số xác lập của hệ là:
-A. $\frac{20}{51}$.
-*B. $0$.
-C. Bằng vô cùng.
-D. Kết quả khác.
-
-Câu 183: Cho hệ có phương trình trạng thái sau: $x(k+1) = \begin{bmatrix} 0 & 1 \\ 2 & 2 \end{bmatrix} x(k) + \begin{bmatrix} 0 \\ 1 \end{bmatrix} u(k)$, $y(k) = \begin{bmatrix} 1 & 0 \end{bmatrix} x(k)$. Hệ có các cực là (theo đáp án ngân hàng đề):
-A. $z_1 = 0.981; z_2 = -0.421$.
-B. $z_1 = 1.192; z_2 = -0.346$.
-C. $z_1 = 0.535; z_2 = -0.574$.
-*D. $z_1 = 1.366; z_2 = -0.366$.
-
-Câu 184: Cho bộ điều khiển Dead beat: $D(z) = \frac{z^3 - 0.5z^2}{0.5z^3 - 0.5}$. Thực thi bộ điều khiển trên theo công thức nào là đúng:
-A. $u(k) = 2e(k) + e(k - 1) - u(k - 3)$.
-B. $u(k) = 2e(k) - e(k - 1) + u(k - 2)$.
-*C. $u(k) = 2e(k) - e(k - 1) + u(k - 3)$.
-D. $u(k) = 2e(k) - e(k - 1) + u(k - 1)$.
-
-Câu 185: Cho hệ rời rạc có hàm truyền: $G(z) = \frac{z - 0.857}{(z - 1.1)(z - 0.6065)}$. Phát biểu nào đúng:
-A. Chưa thể kết luận được về tính ổn định của hệ.
-B. Hệ thống ở biên giới ổn định.
-C. Hệ thống luôn ổn định.
-*D. Hệ thống không ổn định.
-
-Câu 186: [IMG] Cho hệ thống điều khiển rời rạc có sơ đồ khối như hình vẽ: Khóa lấy mẫu chu kỳ $T$, khâu giữ mẫu bậc không ZOH, đối tượng liên tục $G(s) = \frac{10}{s + 6}$, chu kỳ lấy mẫu $T = 0.2\text{ (s)}$. Hàm truyền hở của hệ là:
-A. $G_h(z) = \frac{4.165}{z - 0.3012}$.
-*B. $G_h(z) = \frac{1.165}{z - 0.3012}$.
-C. $G_h(z) = \frac{4.165}{z + 0.3012}$.
-D. $G_h(z) = \frac{2.165}{z - 0.3012}$.
-
-Câu 187: Cho $X(s) = \frac{s + 1}{s(s + 2)}$. Biến đổi Z của hàm trên là:
-A. $X(z) = \frac{0.5z}{z - 1} - \frac{0.2z}{z - e^{-2T}}$.
-B. $X(z) = \frac{0.2z}{z - 1} - \frac{0.5z}{z - e^{-2T}}$.
-*C. $X(z) = \frac{0.5z}{z - 1} + \frac{0.5z}{z - e^{-2T}}$.
-D. $X(z) = \frac{0.7}{z - 1} + \frac{0.5z}{z - e^{-2T}}$.
-
-Câu 188: [IMG] Cho hệ điều khiển có sơ đồ khối sau, hỏi sai số xác lập của hệ là: Biết $Z\left\{\frac{1 - e^{-sT}}{s} \cdot \frac{60}{s+12}\right\} = \frac{3.494}{z - 0.3012}$.
-*A. $0$.
-B. $\infty$.
-C. $\frac{2}{51}$.
-D. Kết quả khác.
-
-Câu 189: Máy tính số KHÔNG bao gồm thiết bị nào sau đây:
-*A. Máy tính liên tục.
-B. DSP.
-C. Vi điều khiển.
-D. Vi xử lý.
-
-Câu 190: [IMG] Chọn đáp án đúng: Cho hệ điều khiển số có sơ đồ khối bên dưới, để hệ có nghiệm cực mong muốn là $z = 0.15$, thì $a$ phải bằng:
-A. $0.25$.
-B. $0.15$.
-C. $0.14$.
-*D. $0.16$.
-
-Câu 191: Hiện tượng quá điều chỉnh (overshoot) là hiện tượng:
-*A. Đáp ứng của hệ thống vượt quá giá trị xác lập của nó.
-B. Đáp ứng của hệ thống dao động quanh giá trị xác lập.
-C. Đáp ứng của hệ thống tiến về giá trị đặt.
-D. Cả 3 đáp án còn lại đều sai.
-
-Câu 192: Chọn đáp án đúng: Cho hệ có đáp ứng đầu ra $Y(z) = \frac{10z}{z - 0.1}$, giá trị $y(0) = y(k)|_{k=0}$ của hệ bằng:
-A. $100$.
-B. $1$.
-*C. $10$.
-D. $0$.
-
-Câu 193: [IMG] Cho hệ điều khiển có sơ đồ khối như sau. Hãy chọn đáp án đúng:
-A. Quỹ đạo nghiệm số của hệ có 2 nhánh, góc tạo bởi tiệm cận và trục thực là $\pi/2$.
-B. Quỹ đạo nghiệm số của hệ có 1 nhánh, góc tạo bởi tiệm cận và trục thực là $\pi$.
-C. Quỹ đạo nghiệm số của hệ có 3 nhánh, góc tạo bởi tiệm cận và trục thực là $0, \pi$.
-*D. Quỹ đạo nghiệm số của hệ có 2 nhánh, góc tạo bởi tiệm cận và trục thực là $\pi$.
-
-Câu 194: Bộ điều khiển dead beat của hệ có tính chất:
-*A. Bộ điều khiển có thời gian hiệu chỉnh hữu hạn.
-B. Bộ điều khiển làm giảm thời gian quá độ của hệ.
-C. Bộ điều khiển làm nhanh đáp ứng của hệ.
-D. Bộ điều khiển có khả năng triệt tiêu sai số.
-
-Câu 195: [IMG] Cho hệ rời rạc có sơ đồ khối. Kết luận nào đúng:
-A. Hệ không ổn định.
-B. Tính ổn định của hệ còn phụ thuộc vào $K$.
-C. Hệ ở biên giới ổn định.
-*D. Hệ luôn ổn định.
-
-Câu 196: [IMG] Cho hệ điều khiển rời rạc bậc 2 có sơ đồ khối: Thiết kế bộ điều khiển $K$ theo phương pháp gán nghiệm cực, với cặp nghiệm cực nào dưới đây hệ sẽ ở trạng thái biên giới ổn định:
-*A. $z_{1,2} = -0.6 \pm j0.8$.
-B. $z_{1,2} = -0.6 \pm j0.65$.
-C. $z_1 = -0.6; z_2 = -1.2$.
-D. $z_{1,2} = 0.5 \pm j0.25$.
-
-Câu 197: Cho hệ bậc 1 có nghiệm cực $z = 3e^{-2T} - 2$, điều kiện của $T$ để hệ ổn định là:
-A. $T > 0.5\text{ (s)}$.
-B. $0 < T < 1.0986\text{ (s)}$.
-C. Hệ luôn ổn định với mọi $T$.
-*D. $0 < T < 0.5493\text{ (s)}$.
-
-Câu 198: [IMG] Cho hệ điều khiển số có sơ đồ. Sai số xác lập của hệ là:
-A. $e_{xl} = \lim_{z \to 1} \frac{G(z)}{1 + GH(z)} = \frac{G(z)}{1 + \lim_{z \to 1} GH(z)}$.
-B. $e_{xl} = \lim_{z \to 1} \frac{R(z)}{1 + GH(z)} = \frac{R(z)}{1 + \lim_{z \to 1} GH(z)}$.
-C. $e_{xl} = \lim_{z \to 1} \frac{1 - z}{1 + GH(z)} = \frac{1 - z}{1 + \lim_{z \to 1} GH(z)}$.
-*D. $e_{xl} = \lim_{z \to 1} \frac{1}{1 + GH(z)} = \frac{1}{1 + \lim_{z \to 1} GH(z)}$.
-
-Câu 199: Hệ ổn định nếu phương trình đặc tính của hệ có các nghiệm thực hoặc nghiệm phức có:
-A. Môđun $> 1$.
-*B. Môđun $< 1$.
-C. Môđun $> 0$.
-D. Môđun $< 0$.
-
-Câu 200: Cho hệ rời rạc có phương trình trạng thái: $x(k+1) = \begin{bmatrix} 0.1 & 1 \\ 0.6 & 0 \end{bmatrix} x(k) + \begin{bmatrix} 0 \\ 1 \end{bmatrix} u(k)$, $y(k) = \begin{bmatrix} 1 & 0 \end{bmatrix} x(k)$. Đa thức đặc trưng tương ứng của hệ là:
-A. $z^2 + 0.1z + 0.6$.
-*B. $1 - 0.1z^{-1} - 0.6z^{-2}$.
-C. $z^{-2} + 0.1z^{-1} + 0.6$.
-D. $z^2 + 0.6z + 0.1$.
-
-Câu 201: Biến đổi z của $\delta(n + 3)$ là:
-A. $1$.
-B. $z$.
-C. $z^2$.
-*D. $z^3$.
-
-Câu 202: [IMG] Cho hệ thống điều khiển số có sơ đồ như hình dưới đây: Trong đó $G(s) = \frac{e^{-2s}}{s + 1}$. Thiết kế bộ điều khiển PI số để hệ có điểm cực mong muốn là $z = -0.5629 + j0.409$. Biết bộ điều khiển PI được hiệu chỉnh có dạng hàm truyền $G_D(z) = K\frac{z - 0.5881}{z - 1}$. Vậy hệ số $K$ là:
-*A. $K = 0.5070$.
-B. $K = 1$.
-C. $K = -1$.
-D. $K = -0.5070$.
-
-Câu 203: Khâu hiệu chỉnh có hàm truyền đạt $G_c(z) = 4.3\frac{z + 2.4}{z + 4.1}$:
-*A. Khâu sớm pha.
-B. Khâu bậc 2.
-C. Khâu trễ pha.
-D. Khâu bậc 0.
-
-Câu 204: [IMG] Cho hệ thống điều khiển rời rạc có sơ đồ khối như hình vẽ: Với $G(s) = \frac{10}{s + 5}$; chu kỳ lấy mẫu $T = 0.2\text{ (s)}$. Hàm truyền hở của hệ là:
-A. $G(z) = \frac{4.624}{z - 0.368}$.
-B. $G(z) = \frac{4.624}{z + 0.368}$.
-C. $G(z) = \frac{2.624}{z - 0.368}$.
-*D. $G(z) = \frac{1.624}{z - 0.368}$.
-
-Câu 205: Cho hệ thống số có phương trình sai phân sau: $y(k + 3) - 2y(k + 2) - 5y(k + 1) + 3y(k) = 2r(k + 2) + 2r(k + 1) + r(k)$. Hàm truyền đạt của hệ là:
-*A. $\frac{Y(z)}{R(z)} = \frac{z^{-1}(2 + 2z^{-1} + z^{-2})}{1 - 2z^{-1} - 5z^{-2} + 3z^{-3}}$.
-B. $\frac{Y(z)}{R(z)} = \frac{2 + 2z^{-1} + z^{-2}}{1 + 2z^{-1} - 5z^{-2} + 3z^{-3}}$.
-C. $\frac{Y(z)}{R(z)} = \frac{z(2 + z + z^2)}{2 - 2z^{-1} - 5z^{-2} + 3z^{-3}}$.
-D. $\frac{Y(z)}{R(z)} = \frac{2z}{2 + 2z^{-1} - 5z^{-2} + 3z^{-3}}$.
-
-Câu 206: Cho hệ thống điều khiển số có phương trình sai phân $y(n) = 0.25y(n - 1) + x(n)$ và $x(n) = \delta(n - 1)$, biết $y(n) = 0$ với mọi $n < 1$ thì đáp ứng $y(4)$ sẽ là:
-*A. $\frac{1}{64}$.
-B. $\frac{1}{4}$.
-C. $\frac{1}{256}$.
-D. $\frac{1}{16}$.
-
-Câu 207: Xét hệ thống có đa thức đặc trưng: $A(z) = z^3 + 0.5z^2 + 0.3z + 0.1$. Các điểm cực của hệ là:
-A. $p_1 = -0.39; p_{2,3} = 0.055 \pm j0.53$.
-B. $p_1 = 0.39; p_{2,3} = -0.055 \pm j0.53$.
-C. $p_1 = 0.39; p_{2,3} = 0.055 \pm j0.53$.
-*D. $p_1 = -0.39; p_{2,3} = -0.055 \pm j0.53$.
-
-Câu 208: [IMG] Cho hệ thống rời rạc như hình vẽ: Hãy tính $K = [k_1\ k_2]$ sao cho hệ kín có cặp cực phức mong muốn $z_{1,2} = 0.47 \pm j0.32$. Biết $A_d = \begin{bmatrix} 2 & 0.3 \\ 0 & 0.3 \end{bmatrix}, B_d = \begin{bmatrix} 0.09 \\ 0.3 \end{bmatrix}, C_d = \begin{bmatrix} 10 & 0 \end{bmatrix}$.
-A. $K = [17.04\ \ 1.81]$.
-B. $K = [21.04\ \ 1.81]$.
-*C. $K = [9.04\ \ 1.81]$.
-D. $K = [15.04\ \ 0]$.
-
-Câu 209: Cho hệ rời rạc có phương trình đặc trưng: $z^3 - 3z^2 + 2z - 0.5 = 0$. Phân tích tính ổn định bằng cách lập bảng Jury (Hàng 1: $1, -3, 2, -0.5$; Hàng 2: $-0.5, 2, -3, 1$; Hàng 3: $a, b, c$), giá trị của $a$ ở hàng 3 cột 1 trong bảng Jury sẽ là:
-A. $-2$.
-*B. $0.75$.
-C. $2$.
-D. $0.5$.
-
-Câu 210: Cho hệ có hàm truyền $G(z) = \frac{10}{z - 0.5}$ và tín hiệu đầu vào là hàm $1(k)$, đáp ứng đầu ra $y(k)$ là:
-A. $y(k) = 10 \cdot 1(k) \cdot (0.5^k)$.
-B. $y(k) = 10 \cdot 1(k)(1 - 0.5^k)$.
-*C. $y(k) = 20 \cdot 1(k)(1 - 0.5^k)$.
-D. Kết quả khác.
-
-Câu 211: [IMG] Cho hệ thống rời rạc như hình vẽ: Biết $A_d = \begin{bmatrix} 2 & 0.3 \\ 0 & 0.3 \end{bmatrix}, B_d = \begin{bmatrix} 0.09 \\ 0.3 \end{bmatrix}, C_d = \begin{bmatrix} 10 & 0 \end{bmatrix}$.
-A. $K = [14.7\ \ 1.2]$.
-B. $K = [10.7\ \ 1.2]$.
-*C. $K = [8.7\ \ 1.2]$.
-D. $K = [4.7\ \ 0]$.
-
-Câu 212: Cho hàm truyền của hệ thống hở được cho bởi: $\frac{e^{-2s}}{1 + 5s}$. Biết $T = 1\text{ (s)}, k = 5$. Hàm truyền Dead-beat của hệ là:
-A. $D(z) = \frac{1 - 0.219z^{-1}}{0.181z^{-3}} \cdot \frac{z^{-3}}{1 - z^{-5}}$.
-B. $D(z) = \frac{1 - 0.419z^{-1}}{0.181z^{-3}} \cdot \frac{1 - z^{-3}}{z^{-5}}$.
-*C. $D(z) = \frac{1 - 0.819z^{-1}}{0.181z^{-3}} \cdot \frac{z^{-3}}{1 - z^{-5}}$.
-D. $D(z) = \frac{1 - 0.419z^{-1}}{0.181z^{-3}} \cdot \frac{z^{-3}}{1 - z^{-5}}$.
-
-Câu 213: Cho hệ thống số mô tả bởi phương trình sai phân sau: $2y(k + 3) + 0.2y(k + 2) + 1.8y(k + 1) + 0.4y(k) - 2.8r(k) = 0$. Nếu đặt biến trạng thái: $x_1(k) = y(k)$, $x_2(k) = x_1(k + 1)$, $x_3(k) = x_2(k + 1)$. Ma trận trạng thái là:
-*A. $A_d = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ -0.2 & -0.4 & -0.1 \end{bmatrix}$.
-B. $A_d = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ -0.4 & -5 & -1 \end{bmatrix}$.
-C. $A_d = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0.1 & 0.4 & 0.2 \end{bmatrix}$.
-D. $A_d = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0.2 & 0.4 & 0.1 \end{bmatrix}$.
-
-Câu 214: Cho hệ mô tả bởi phương trình sai phân $y(n) - 2y(n-1) + y(n-2) = u(n) - u(n-1)$. Hàm truyền rời rạc của hệ là:
-A. $G(z) = \frac{Y(z)}{U(z)} = \frac{1 - z^{-1}}{1 + 2z^{-1} + z^{-2}}$.
-B. $G(z) = \frac{Y(z)}{U(z)} = \frac{1 - z^{-1}}{1 + 2z^{-1} - z^{-2}}$.
-*C. $G(z) = \frac{Y(z)}{U(z)} = \frac{1}{1 - z^{-1}}$.
-D. $G(z) = \frac{Y(z)}{U(z)} = \frac{1 + z^{-1}}{1 - 2z^{-1} + z^{-2}}$.
-
-Câu 215: [IMG] Chọn đáp án đúng: Cho hệ điều khiển số có sơ đồ bên dưới, để hệ có nghiệm cực mong muốn là $z_{1,2} = 0.2 \pm j0.4$, thì tham số bộ điều khiển là: Biết $Z\left\{\frac{1 - e^{-Ts}}{s} \cdot \frac{60}{s+12}\right\} = \frac{3.494}{z - 0.3012}$.
-A. $K_p = 0.2579; K_i = 2.2894$.
-B. $K_p = 0.2896; K_i = 2.2897$.
-*C. $K_p = 0.02896; K_i = 2.2897$.
-
-Câu 216: Xét tính ổn định cho hệ thống có mô hình trạng thái: $x_{k+1} = \begin{bmatrix} 0.5 & 1 & 1 \\ 0 & 1 & 2 \\ 0 & 0 & 0 \end{bmatrix} x_k + \begin{bmatrix} 0 \\ 0 \\ 0.5 \end{bmatrix} u_k$ với $x = \begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}$, $y_k = \begin{bmatrix} 1 & 0 & 0 \end{bmatrix} x_k$.
-A. Hệ thống là ổn định.
-*B. Hệ thống ở biên giới ổn định.
-C. Hệ thống không ổn định.
-D. Hệ thống ổn định khi tín hiệu vào là hàm nấc đơn vị.
-
-Câu 217: Cho hệ thống điều khiển số có hàm truyền đạt kín là: $W(z) = \frac{0.092(z - 0.718)}{z^2 - 1.2z + 0.32}$. Xét tính ổn định của hệ:
-A. Hệ thống không ổn định.
-B. Hệ thống dao động tuần hoàn.
-*C. Hệ thống ổn định.
-D. Hệ thống nằm ở biên giới ổn định.
-
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-sm font-semibold shadow-xl transition-all"></div>
+
+  <!-- ==================== CUSTOM MODAL (No alert/confirm) ==================== -->
+<!-- ... existing code ... -->
 Câu 218: Nghiệm của phương trình sai phân của hệ rời rạc là $y(nT) = y_0(nT) + y_r(nT)$, trong đó: $y_0(nT)$ là nghiệm tổng quát của phương trình sai phân thuần nhất, $y_r(nT)$ là nghiệm riêng của PTSP. Thành phần nào ảnh hưởng đến tính ổn định của hệ?
 A. $y_r(nT)$.
 *B. $y_0(nT)$.
@@ -1717,12 +300,15 @@ C. $y_0(nT), y_r(nT)$.
 D. Không có thành phần nào.
   </script>
 
+  <!-- Embedded Custom Data (auto-populated when exporting index.html) -->
+  <script type="application/json" id="embedded-custom-data">{"overrides":{},"added":[]}</script>
+
   <!-- ==================== APPLICATION LOGIC ==================== -->
   <script>
     (function () {
       'use strict';
 
-      // ---------- 1. PARSE ALL 218 QUESTIONS INTO `QUESTIONS` ARRAY ----------
+      // ---------- 1. PARSE ALL 218 BASE QUESTIONS ----------
       function parseRawQuestions(rawText) {
         const blocks = rawText.trim().split(/\n\s*\n/);
         const list = [];
@@ -1754,42 +340,161 @@ D. Không có thành phần nào.
             }
           }
 
-          list.push({ id, hasImg, text: qText, options, correct });
+          list.push({ id, hasImg, text: qText, options, correct, image: '' });
         }
         return list;
       }
 
-      const QUESTIONS = parseRawQuestions(document.getElementById('raw-questions-data').textContent);
-      const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+      const BASE_QUESTIONS = parseRawQuestions(document.getElementById('raw-questions-data').textContent);
+      let QUESTIONS = [];
+      let customData = { overrides: {}, added: [] }; // overrides: { [id]: { text, options, correct, hasImg, image } }, added: [ { id, ... } ]
+
+      const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
       const STORAGE_KEY = 'ltdk2_epu_quiz_state_v1';
+      const CUSTOM_LS_KEY = 'ltdk2_epu_custom_fallback_v1';
+      const IDB_NAME = 'LTDK2_EPU_QuizDB';
+      const IDB_STORE = 'customDataStore';
 
-      // ---------- 2. PERSISTENT STATE ----------
-      let state = {
-        answered: {},   // { [qId]: { selected: originalOptIdx, isCorrect: bool } }
-        mistakes: [],   // [qId, ...]
-        bookmarks: [],  // [qId, ...]
-        darkMode: false,
-      };
+      // ---------- 2. INDEXEDDB WITH LOCALSTORAGE FALLBACK ----------
+      let storageEngine = 'IndexedDB';
 
-      function loadState() {
+      function openIDB() {
+        return new Promise((resolve, reject) => {
+          if (!window.indexedDB) return reject(new Error('No IndexedDB'));
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function loadCustomData() {
+        // 1. Read embedded data first (for exported index.html)
+        let embedded = { overrides: {}, added: [] };
         try {
-          const saved = localStorage.getItem(STORAGE_KEY);
-          if (saved) {
-            const parsed = JSON.parse(saved);
-            state = {
-              answered: parsed.answered || {},
-              mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : [],
-              bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
-              darkMode: Boolean(parsed.darkMode),
-            };
-          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            state.darkMode = true;
+          const embEl = document.getElementById('embedded-custom-data');
+          if (embEl && embEl.textContent.trim()) {
+            const parsed = JSON.parse(embEl.textContent.trim());
+            if (parsed && typeof parsed === 'object') {
+              embedded.overrides = parsed.overrides || {};
+              embedded.added = Array.isArray(parsed.added) ? parsed.added : [];
+            }
           }
         } catch (e) {
-          console.error('Lỗi đọc localStorage:', e);
+          console.warn('Lỗi đọc embedded-custom-data:', e);
+        }
+
+        // 2. Read from IndexedDB (fallback to localStorage)
+        let stored = null;
+        try {
+          const db = await openIDB();
+          stored = await new Promise((resolve, reject) => {
+            const tx = db.transaction(IDB_STORE, 'readonly');
+            const req = tx.objectStore(IDB_STORE).get('main');
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => reject(req.error);
+          });
+          storageEngine = 'IndexedDB';
+        } catch (e) {
+          storageEngine = 'localStorage (fallback)';
+          try {
+            const raw = localStorage.getItem(CUSTOM_LS_KEY);
+            if (raw) stored = JSON.parse(raw);
+          } catch (lsErr) {
+            console.warn('Fallback localStorage error:', lsErr);
+          }
+        }
+
+        // Merge embedded + stored (stored takes precedence)
+        customData = {
+          overrides: Object.assign({}, embedded.overrides, stored?.overrides || {}),
+          added: (stored && Array.isArray(stored.added) && stored.added.length)
+            ? stored.added
+            : embedded.added.slice(),
+        };
+
+        const lbl = document.getElementById('storage-engine-label');
+        if (lbl) lbl.textContent = storageEngine;
+        rebuildQuestions();
+      }
+
+      async function saveCustomData() {
+        try {
+          const db = await openIDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).put(customData, 'main');
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+          storageEngine = 'IndexedDB';
+        } catch (e) {
+          storageEngine = 'localStorage (fallback)';
+          try {
+            localStorage.setItem(CUSTOM_LS_KEY, JSON.stringify(customData));
+          } catch (lsErr) {
+            showToast('⚠️ Bộ nhớ trình duyệt đầy, hãy xuất file JSON để sao lưu!');
+          }
+        }
+        const lbl = document.getElementById('storage-engine-label');
+        if (lbl) lbl.textContent = storageEngine;
+        rebuildQuestions();
+        updateStats();
+        updateBackupStats();
+      }
+
+      function rebuildQuestions() {
+        const merged = BASE_QUESTIONS.map(bq => {
+          const ov = customData.overrides[bq.id];
+          if (!ov) return { ...bq, options: bq.options.slice(), isEdited: false, isCustomAdded: false };
+          return {
+            id: bq.id,
+            text: ov.text,
+            options: ov.options.slice(),
+            correct: ov.correct,
+            hasImg: Boolean(ov.hasImg),
+            image: ov.image || '',
+            isEdited: true,
+            isCustomAdded: false,
+          };
+        });
+
+        customData.added.forEach(aq => {
+          merged.push({
+            id: aq.id,
+            text: aq.text,
+            options: aq.options.slice(),
+            correct: aq.correct,
+            hasImg: Boolean(aq.hasImg),
+            image: aq.image || '',
+            isEdited: true,
+            isCustomAdded: true,
+          });
+        });
+
+        QUESTIONS = merged;
+        // Sync practiceOrder length if needed
+        const chkShuf = document.getElementById('chk-shuffle-q');
+        if (!practiceOrder || practiceOrder.length !== QUESTIONS.length) {
+          practiceOrder = QUESTIONS.map((_, i) => i);
+          if (chkShuf && chkShuf.checked) practiceOrder = shuffleArray(practiceOrder);
+          if (practiceIdx >= practiceOrder.length) practiceIdx = Math.max(0, practiceOrder.length - 1);
         }
       }
 
+      // ---------- 3. PERSISTENT STUDY STATE ----------
+      let state = {
+        answered: {},
+        mistakes: [],
+        bookmarks: [],
+        darkMode: false,
+      };
+<!-- ... existing code ... -->
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -1798,9 +503,33 @@ D. Không có thành phần nào.
         }
       }
 
-      // ---------- 3. HELPER UTILITIES ----------
+      // ---------- 4. HELPER UTILITIES ----------
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast-box');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+      }
+
+      function openLightbox(src) {
+        if (!src) return;
+        const lb = document.getElementById('lightbox-modal');
+        document.getElementById('lightbox-img').src = src;
+        lb.classList.remove('hidden');
+        lb.classList.add('flex');
+      }
+      function closeLightbox() {
+        const lb = document.getElementById('lightbox-modal');
+        lb.classList.add('hidden');
+        lb.classList.remove('flex');
+      }
+      document.getElementById('lightbox-modal').addEventListener('click', closeLightbox);
+      document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+
       function escapeHtml(str) {
-        return str
+        return String(str || '')
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;');
@@ -1831,55 +560,60 @@ D. Không có thành phần nào.
         return copy;
       }
 
-      function imgBannerHtml() {
-        return `<div class="mb-4 px-3.5 py-2.5 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/60 text-sky-800 dark:text-sky-300 text-xs sm:text-sm font-medium flex items-center gap-2">
-          <span>📊 Câu hỏi có sơ đồ khối/hình vẽ trong file gốc (Tong_Hop_De_May_LTDKTD2_EPU_Azota.docx)</span>
-        </div>`;
+      // Render question image (with Lightbox) OR missing-image banner with quick upload button
+      function renderQuestionMediaHtml(q, allowQuickUpload = true) {
+        if (q.image) {
+          return `
+            <div class="mb-4 text-center">
+              <img src="${q.image}" alt="Hình ảnh Câu ${q.id}"
+                class="q-zoomable-img max-h-72 mx-auto rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm object-contain bg-white cursor-zoom-in hover:opacity-95 transition"
+                onerror="this.style.display='none'" />
+              <p class="text-[11px] text-slate-400 mt-1">Bấm vào ảnh để phóng to</p>
+            </div>
+          `;
+        }
+        if (q.hasImg) {
+          return `
+            <div class="mb-4 px-3.5 py-2.5 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/60 text-sky-800 dark:text-sky-300 text-xs sm:text-sm font-medium flex flex-wrap items-center justify-between gap-2">
+              <span>📊 Câu hỏi có sơ đồ khối/hình vẽ trong file gốc (chưa tải ảnh lên)</span>
+              ${allowQuickUpload ? `<button type="button" data-quick-edit="${q.id}" class="quick-edit-btn px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">+ Tải ảnh cho câu này</button>` : ''}
+            </div>
+          `;
+        }
+        return '';
+      }
+
+      function bindMediaEvents(container) {
+        container.querySelectorAll('.q-zoomable-img').forEach(img => {
+          img.addEventListener('click', () => openLightbox(img.src));
+        });
+        container.querySelectorAll('.quick-edit-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const qId = parseInt(btn.dataset.quickEdit, 10);
+            openQuestionInSettings(qId);
+          });
+        });
+      }
+
+      function openQuestionInSettings(qId) {
+        switchTab('settings');
+        switchSettingsSubTab('editor');
+        selectEditorQuestion(qId);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
       // Custom Modal
-      let modalConfirmCb = null;
-      const modalEl = document.getElementById('custom-modal');
-      function showModal(title, message, onConfirm) {
-        document.getElementById('modal-title').textContent = title;
-        document.getElementById('modal-message').textContent = message;
-        modalConfirmCb = onConfirm;
-        modalEl.classList.remove('hidden');
-        modalEl.classList.add('flex');
-      }
-      function hideModal() {
-        modalEl.classList.add('hidden');
-        modalEl.classList.remove('flex');
-        modalConfirmCb = null;
-      }
-      document.getElementById('modal-cancel').addEventListener('click', hideModal);
-      document.getElementById('modal-confirm').addEventListener('click', () => {
-        if (modalConfirmCb) modalConfirmCb();
-        hideModal();
-      });
-
-      // ---------- 4. THEME & HEADER STATS ----------
-      function applyTheme() {
-        const html = document.documentElement;
-        const icon = document.getElementById('icon-theme');
-        if (state.darkMode) {
-          html.classList.add('dark');
-          icon.textContent = '☀️';
-        } else {
-          html.classList.remove('dark');
-          icon.textContent = '🌙';
-        }
-      }
-
+<!-- ... existing code ... -->
       function updateStats() {
-        const total = QUESTIONS.length;
+        const total = QUESTIONS.length || 218;
         const answeredKeys = Object.keys(state.answered);
         const doneCount = answeredKeys.length;
         const correctCount = answeredKeys.filter(k => state.answered[k].isCorrect).length;
         const acc = doneCount > 0 ? Math.round((correctCount / doneCount) * 100) : 0;
-        const pct = Math.round((doneCount / total) * 100);
+        const pct = Math.min(100, Math.round((doneCount / total) * 100));
 
         document.getElementById('stat-done').textContent = doneCount;
+        document.getElementById('stat-total').textContent = total;
         document.getElementById('stat-correct').textContent = correctCount;
         document.getElementById('stat-acc').textContent = acc + '%';
         document.getElementById('stat-bookmarks').textContent = state.bookmarks.length;
@@ -1887,702 +621,657 @@ D. Không có thành phần nào.
         document.getElementById('stat-progress-bar').style.width = pct + '%';
         document.getElementById('badge-mistakes').textContent = state.mistakes.length;
       }
-
-      function recordAnswer(qId, selectedOrigIdx, isCorrect) {
-        state.answered[qId] = { selected: selectedOrigIdx, isCorrect };
-        if (!isCorrect) {
-          if (!state.mistakes.includes(qId)) state.mistakes.push(qId);
-        }
-        saveState();
-        updateStats();
-      }
-
-      function toggleBookmark(qId) {
-        const idx = state.bookmarks.indexOf(qId);
-        if (idx >= 0) state.bookmarks.splice(idx, 1);
-        else state.bookmarks.push(qId);
-        saveState();
-        updateStats();
-      }
-
-      // ---------- 5. TAB SWITCHING ----------
-      let currentTab = 'practice';
-      function switchTab(tabName) {
-        currentTab = tabName;
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-        document.getElementById('tab-' + tabName).classList.remove('hidden');
-
-        document.querySelectorAll('.tab-btn').forEach(btn => {
-          const active = btn.dataset.tab === tabName;
-          btn.className = active
-            ? 'tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-indigo-600 text-white shadow-sm flex items-center gap-1.5'
-            : 'tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-1.5';
-        });
-
+<!-- ... existing code ... -->
         if (tabName === 'practice') {
           renderPractice();
         } else if (tabName === 'bank') {
           renderBank();
         } else if (tabName === 'mistakes') {
           renderMistakes();
+        } else if (tabName === 'settings') {
+          renderEditorList();
+          if (!currentEditId && QUESTIONS.length) selectEditorQuestion(QUESTIONS[0].id);
+          else if (currentEditId) selectEditorQuestion(currentEditId);
+          updateBackupStats();
         }
       }
 
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
+      document.getElementById('btn-open-settings').addEventListener('click', () => switchTab('settings'));
 
       // ---------- 6. PRACTICE MODE ----------
-      let practiceOrder = QUESTIONS.map((_, i) => i);
+      let practiceOrder = [];
       let practiceIdx = 0;
       let practiceShuffleOpt = false;
-      let practiceOptOrderCache = {}; // { [qId]: [origIdx, ...] }
-      let practiceRevealed = {};      // { [qId]: true }
-
-      function getPracticeOptionOrder(q) {
-        if (!practiceShuffleOpt) return q.options.map((_, i) => i);
-        if (!practiceOptOrderCache[q.id]) {
-          practiceOptOrderCache[q.id] = shuffleArray(q.options.map((_, i) => i));
-        }
-        return practiceOptOrderCache[q.id];
-      }
-
-      function renderPractice() {
-        const q = QUESTIONS[practiceOrder[practiceIdx]];
-        const ans = state.answered[q.id];
-        const revealed = Boolean(practiceRevealed[q.id]);
-        const isBookmarked = state.bookmarks.includes(q.id);
-        const optOrder = getPracticeOptionOrder(q);
-
+      let practiceOptOrderCache = {};
+      let practiceRevealed = {};
+<!-- ... existing code ... -->
         const card = document.getElementById('practice-card');
         let html = `
           <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="px-3 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-bold text-xs sm:text-sm">
-              Câu ${q.id}
-            </span>
-            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">
-              ${isBookmarked ? '⭐ Đã đánh dấu' : ''}
-            </span>
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-bold text-xs sm:text-sm">
+                Câu ${q.id}
+              </span>
+              ${q.isEdited ? `<span class="px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 text-[11px] font-bold">Đã sửa</span>` : ''}
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-medium text-amber-600 dark:text-amber-400">
+                ${isBookmarked ? '⭐ Đã đánh dấu' : ''}
+              </span>
+              <button type="button" data-quick-edit="${q.id}" title="Sửa câu hỏi & tải ảnh"
+                class="quick-edit-btn px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 hover:text-indigo-600 text-xs font-semibold transition">
+                ✏️ Sửa câu này
+              </button>
+            </div>
           </div>
-          ${q.hasImg ? imgBannerHtml() : ''}
+          ${renderQuestionMediaHtml(q, true)}
           <div class="text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 leading-relaxed mb-5">
             ${escapeHtml(q.text)}
           </div>
           <div class="space-y-2.5">
         `;
-
-        optOrder.forEach((origIdx, dispIdx) => {
-          const letter = LETTERS[dispIdx];
-          let cls = 'border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/50 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/30';
-          let badgeCls = 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600';
-
-          if (ans || revealed) {
-            const isCorrectOpt = origIdx === q.correct;
-            const isSelectedOpt = ans && ans.selected === origIdx;
-            if (isCorrectOpt) {
-              cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-100';
-              badgeCls = 'bg-emerald-600 text-white border-emerald-600';
-            } else if (isSelectedOpt) {
-              cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-100';
-              badgeCls = 'bg-rose-600 text-white border-rose-600';
-            }
-          }
-
-          html += `
-            <button type="button" data-orig-idx="${origIdx}"
-              class="practice-opt-btn w-full text-left p-3.5 rounded-xl border-2 transition flex items-start gap-3 ${cls}">
-              <span class="w-7 h-7 shrink-0 rounded-lg border font-bold text-xs flex items-center justify-center mt-0.5 ${badgeCls}">
-                ${letter}
-              </span>
-              <span class="text-sm sm:text-base leading-relaxed flex-1">${escapeHtml(q.options[origIdx])}</span>
-            </button>
-          `;
-        });
-
+<!-- ... existing code ... -->
         html += `</div>`;
         card.innerHTML = html;
         renderMath(card);
+        bindMediaEvents(card);
 
         card.querySelectorAll('.practice-opt-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const origIdx = parseInt(btn.dataset.origIdx, 10);
-            recordAnswer(q.id, origIdx, origIdx === q.correct);
-            renderPractice();
-          });
-        });
-
-        // Update bookmark button text
-        const btnBm = document.getElementById('btn-bookmark-q');
-        btnBm.textContent = isBookmarked ? '★ Bỏ đánh dấu' : '⭐ Đánh dấu';
-
-        // Update Navigator
-        document.getElementById('nav-pos-label').textContent = `${practiceIdx + 1} / ${QUESTIONS.length}`;
-        renderPracticeNavigator();
-      }
-
-      function renderPracticeNavigator() {
-        const nav = document.getElementById('practice-navigator');
-        const frag = document.createDocumentFragment();
-        practiceOrder.forEach((qArrIdx, pos) => {
-          const q = QUESTIONS[qArrIdx];
-          const ans = state.answered[q.id];
-          const isCurrent = pos === practiceIdx;
-          const isBm = state.bookmarks.includes(q.id);
-
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.textContent = q.id;
-          let cls = 'h-9 rounded-lg text-xs font-bold transition border ';
-          if (isCurrent) {
-            cls += 'bg-indigo-600 text-white border-indigo-600 ring-2 ring-indigo-300 dark:ring-indigo-800';
-          } else if (ans && ans.isCorrect) {
-            cls += 'bg-emerald-500 text-white border-emerald-500 hover:bg-emerald-600';
-          } else if (ans && !ans.isCorrect) {
-            cls += 'bg-rose-500 text-white border-rose-500 hover:bg-rose-600';
-          } else {
-            cls += 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700';
-          }
-          if (isBm) cls += ' ring-2 ring-amber-400';
-          btn.className = cls;
-          btn.addEventListener('click', () => {
-            practiceIdx = pos;
-            renderPractice();
-          });
-          frag.appendChild(btn);
-        });
-        nav.innerHTML = '';
-        nav.appendChild(frag);
-      }
-
-      document.getElementById('btn-prev-q').addEventListener('click', () => {
-        if (practiceIdx > 0) {
-          practiceIdx--;
-          renderPractice();
-        }
-      });
-      document.getElementById('btn-next-q').addEventListener('click', () => {
-        if (practiceIdx < practiceOrder.length - 1) {
-          practiceIdx++;
-          renderPractice();
-        }
-      });
-      document.getElementById('btn-bookmark-q').addEventListener('click', () => {
-        const q = QUESTIONS[practiceOrder[practiceIdx]];
-        toggleBookmark(q.id);
-        renderPractice();
-      });
-      document.getElementById('btn-reveal-q').addEventListener('click', () => {
-        const q = QUESTIONS[practiceOrder[practiceIdx]];
-        practiceRevealed[q.id] = true;
-        renderPractice();
-      });
-      document.getElementById('chk-shuffle-q').addEventListener('change', (e) => {
-        practiceOrder = e.target.checked
-          ? shuffleArray(QUESTIONS.map((_, i) => i))
-          : QUESTIONS.map((_, i) => i);
-        practiceIdx = 0;
-        renderPractice();
-      });
-      document.getElementById('chk-shuffle-opt').addEventListener('change', (e) => {
-        practiceShuffleOpt = e.target.checked;
-        practiceOptOrderCache = {};
-        renderPractice();
-      });
-
-      // Keyboard shortcuts for Practice mode
-      document.addEventListener('keydown', (e) => {
-        if (currentTab !== 'practice') return;
-        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
-        if (e.key === 'ArrowLeft') {
-          if (practiceIdx > 0) { practiceIdx--; renderPractice(); }
-        } else if (e.key === 'ArrowRight') {
-          if (practiceIdx < practiceOrder.length - 1) { practiceIdx++; renderPractice(); }
-        } else {
-          const upper = e.key.toUpperCase();
-          let dispIdx = LETTERS.indexOf(upper);
-          if (dispIdx === -1 && ['1', '2', '3', '4', '5'].includes(e.key)) {
-            dispIdx = parseInt(e.key, 10) - 1;
-          }
-          if (dispIdx >= 0) {
-            const q = QUESTIONS[practiceOrder[practiceIdx]];
-            const optOrder = getPracticeOptionOrder(q);
-            if (dispIdx < optOrder.length) {
-              const origIdx = optOrder[dispIdx];
-              recordAnswer(q.id, origIdx, origIdx === q.correct);
-              renderPractice();
-            }
-          }
-        }
-      });
-
-      // ---------- 7. MOCK EXAM MODE ----------
-      let examState = {
-        questions: [],   // [{ q, optOrder, selected: null }]
-        currentIdx: 0,
-        timerId: null,
-        secondsLeft: 0,
-        reviewFilter: 'all',
-      };
-
-      function startExam() {
-        const count = Math.min(parseInt(document.getElementById('exam-count').value, 10), QUESTIONS.length);
-        const mins = parseInt(document.getElementById('exam-time').value, 10);
-        const shufQ = document.getElementById('exam-shuffle-q').checked;
-        const shufOpt = document.getElementById('exam-shuffle-opt').checked;
-
-        let pool = QUESTIONS.slice();
-        if (shufQ) pool = shuffleArray(pool);
-        pool = pool.slice(0, count);
-
-        examState.questions = pool.map(q => ({
-          q,
-          optOrder: shufOpt ? shuffleArray(q.options.map((_, i) => i)) : q.options.map((_, i) => i),
-          selected: null,
-        }));
-        examState.currentIdx = 0;
-        examState.secondsLeft = mins * 60;
-
-        document.getElementById('exam-config').classList.add('hidden');
-        document.getElementById('exam-result').classList.add('hidden');
-        document.getElementById('exam-active').classList.remove('hidden');
-
-        if (examState.timerId) clearInterval(examState.timerId);
-        updateExamTimerDisplay();
-        examState.timerId = setInterval(() => {
-          examState.secondsLeft--;
-          updateExamTimerDisplay();
-          if (examState.secondsLeft <= 0) {
-            clearInterval(examState.timerId);
-            finishExam();
-          }
-        }, 1000);
-
-        renderExamQuestion();
-      }
-
-      function updateExamTimerDisplay() {
-        const m = Math.floor(Math.max(0, examState.secondsLeft) / 60);
-        const s = Math.max(0, examState.secondsLeft) % 60;
-        const el = document.getElementById('exam-timer');
-        el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-        if (examState.secondsLeft <= 60) {
-          el.classList.add('text-rose-600', 'dark:text-rose-400');
-        } else {
-          el.classList.remove('text-rose-600', 'dark:text-rose-400');
-        }
-      }
-
-      function renderExamQuestion() {
-        const item = examState.questions[examState.currentIdx];
-        const q = item.q;
-        const card = document.getElementById('exam-question-card');
-
+<!-- ... existing code ... -->
         let html = `
           <div class="flex items-center justify-between mb-3">
             <span class="px-3 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-bold text-xs sm:text-sm">
               Câu ${examState.currentIdx + 1} / ${examState.questions.length} (Gốc: Câu ${q.id})
             </span>
           </div>
-          ${q.hasImg ? imgBannerHtml() : ''}
+          ${renderQuestionMediaHtml(q, false)}
           <div class="text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 leading-relaxed mb-5">
             ${escapeHtml(q.text)}
           </div>
           <div class="space-y-2.5">
         `;
-
-        item.optOrder.forEach((origIdx, dispIdx) => {
-          const isSelected = item.selected === origIdx;
-          const cls = isSelected
-            ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-950 dark:text-indigo-100'
-            : 'border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/50 hover:border-indigo-400';
-          const badgeCls = isSelected
-            ? 'bg-indigo-600 text-white border-indigo-600'
-            : 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600';
-
-          html += `
-            <button type="button" data-orig-idx="${origIdx}"
-              class="exam-opt-btn w-full text-left p-3.5 rounded-xl border-2 transition flex items-start gap-3 ${cls}">
-              <span class="w-7 h-7 shrink-0 rounded-lg border font-bold text-xs flex items-center justify-center mt-0.5 ${badgeCls}">
-                ${LETTERS[dispIdx]}
-              </span>
-              <span class="text-sm sm:text-base leading-relaxed flex-1">${escapeHtml(q.options[origIdx])}</span>
-            </button>
-          `;
-        });
-
+<!-- ... existing code ... -->
         html += `</div>`;
         card.innerHTML = html;
         renderMath(card);
+        bindMediaEvents(card);
 
         card.querySelectorAll('.exam-opt-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            item.selected = parseInt(btn.dataset.origIdx, 10);
-            renderExamQuestion();
-          });
-        });
-
-        renderExamNavigator();
-      }
-
-      function renderExamNavigator() {
-        const nav = document.getElementById('exam-navigator');
-        const answeredCount = examState.questions.filter(x => x.selected !== null).length;
-        document.getElementById('exam-answered-count').textContent = `${answeredCount} / ${examState.questions.length}`;
-
-        const frag = document.createDocumentFragment();
-        examState.questions.forEach((item, idx) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.textContent = idx + 1;
-          let cls = 'h-9 rounded-lg text-xs font-bold border transition ';
-          if (idx === examState.currentIdx) {
-            cls += 'bg-indigo-600 text-white border-indigo-600';
-          } else if (item.selected !== null) {
-            cls += 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 border-emerald-300 dark:border-emerald-700';
-          } else {
-            cls += 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700';
-          }
-          btn.className = cls;
-          btn.addEventListener('click', () => {
-            examState.currentIdx = idx;
-            renderExamQuestion();
-          });
-          frag.appendChild(btn);
-        });
-        nav.innerHTML = '';
-        nav.appendChild(frag);
-      }
-
-      function finishExam() {
-        if (examState.timerId) clearInterval(examState.timerId);
-        let correct = 0, wrong = 0, unanswered = 0;
-
-        examState.questions.forEach(item => {
-          if (item.selected === null) {
-            unanswered++;
-          } else if (item.selected === item.q.correct) {
-            correct++;
-            recordAnswer(item.q.id, item.selected, true);
-          } else {
-            wrong++;
-            recordAnswer(item.q.id, item.selected, false);
-          }
-        });
-
-        const score10 = ((correct / examState.questions.length) * 10).toFixed(2);
-        document.getElementById('exam-score-10').textContent = score10;
-        document.getElementById('res-correct').textContent = correct;
-        document.getElementById('res-wrong').textContent = wrong;
-        document.getElementById('res-unanswered').textContent = unanswered;
-
-        document.getElementById('exam-active').classList.add('hidden');
-        document.getElementById('exam-result').classList.remove('hidden');
-
-        examState.reviewFilter = 'all';
-        renderExamReview();
-      }
-
-      function renderExamReview() {
-        const container = document.getElementById('exam-review-list');
-        const filtered = examState.questions.filter(item => {
-          if (examState.reviewFilter === 'wrong') return item.selected !== item.q.correct;
-          if (examState.reviewFilter === 'correct') return item.selected === item.q.correct;
-          return true;
-        });
-
-        if (!filtered.length) {
-          container.innerHTML = `<div class="p-6 text-center text-sm text-slate-500 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">Không có câu hỏi nào trong mục lọc này.</div>`;
-          return;
-        }
-
-        let html = '';
-        filtered.forEach((item) => {
-          const q = item.q;
-          const isCorrect = item.selected === q.correct;
-          const statusBadge = item.selected === null
-            ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Chưa làm</span>`
-            : isCorrect
-              ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300">Đúng</span>`
-              : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300">Sai</span>`;
-
-          html += `
-            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+<!-- ... existing code ... -->
               <div class="flex items-center justify-between gap-2 mb-2.5">
                 <span class="font-bold text-xs sm:text-sm text-indigo-600 dark:text-indigo-400">Câu ${q.id}</span>
                 ${statusBadge}
               </div>
-              ${q.hasImg ? imgBannerHtml() : ''}
+              ${renderQuestionMediaHtml(q, true)}
               <div class="text-sm sm:text-base font-semibold mb-3.5">${escapeHtml(q.text)}</div>
               <div class="space-y-2">
           `;
-          item.optOrder.forEach((origIdx, dispIdx) => {
-            let cls = 'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30';
-            if (origIdx === q.correct) {
-              cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 font-semibold';
-            } else if (origIdx === item.selected) {
-              cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/40';
-            }
-            html += `
-              <div class="p-3 rounded-xl border text-sm flex items-start gap-2.5 ${cls}">
-                <span class="font-bold">${LETTERS[dispIdx]}.</span>
-                <span class="flex-1">${escapeHtml(q.options[origIdx])}</span>
-              </div>
-            `;
-          });
-          html += `</div></div>`;
-        });
-
+<!-- ... existing code ... -->
         container.innerHTML = html;
         renderMath(container);
+        bindMediaEvents(container);
       }
-
-      document.getElementById('btn-start-exam').addEventListener('click', startExam);
-      document.getElementById('btn-exam-prev').addEventListener('click', () => {
-        if (examState.currentIdx > 0) { examState.currentIdx--; renderExamQuestion(); }
-      });
-      document.getElementById('btn-exam-next').addEventListener('click', () => {
-        if (examState.currentIdx < examState.questions.length - 1) { examState.currentIdx++; renderExamQuestion(); }
-      });
-      document.getElementById('btn-submit-exam').addEventListener('click', () => {
-        const unanswered = examState.questions.filter(x => x.selected === null).length;
-        const msg = unanswered > 0
-          ? `Bạn còn ${unanswered} câu chưa trả lời. Bạn có chắc chắn muốn nộp bài không?`
-          : 'Bạn đã hoàn thành tất cả các câu hỏi. Xác nhận nộp bài ngay?';
-        showModal('Nộp bài thi thử', msg, finishExam);
-      });
-      document.getElementById('btn-exam-retry').addEventListener('click', () => {
-        document.getElementById('exam-result').classList.add('hidden');
-        document.getElementById('exam-config').classList.remove('hidden');
-      });
-      document.querySelectorAll('.review-filter-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          examState.reviewFilter = btn.dataset.reviewFilter;
-          document.querySelectorAll('.review-filter-btn').forEach(b => {
-            b.className = b === btn
-              ? 'review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white'
-              : 'review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
-          });
-          renderExamReview();
-        });
-      });
-
-      // ---------- 8. STUDY BANK (218 QUESTIONS) ----------
-      let bankPage = 1;
-      const BANK_PER_PAGE = 20;
-
-      function getFilteredBank() {
-        const keyword = document.getElementById('bank-search').value.trim().toLowerCase();
-        const filter = document.getElementById('bank-filter').value;
-
-        return QUESTIONS.filter(q => {
-          if (filter === 'unanswered' && state.answered[q.id]) return false;
-          if (filter === 'wrong' && (!state.answered[q.id] || state.answered[q.id].isCorrect)) return false;
-          if (filter === 'bookmarked' && !state.bookmarks.includes(q.id)) return false;
-          if (filter === 'img' && !q.hasImg) return false;
-
-          if (keyword) {
-            const inId = String(q.id) === keyword || (`câu ${q.id}`).includes(keyword);
-            const inText = q.text.toLowerCase().includes(keyword);
-            const inOpts = q.options.some(o => o.toLowerCase().includes(keyword));
-            if (!inId && !inText && !inOpts) return false;
-          }
-          return true;
-        });
-      }
-
-      function renderBank() {
-        const list = getFilteredBank();
-        const totalPages = Math.max(1, Math.ceil(list.length / BANK_PER_PAGE));
-        if (bankPage > totalPages) bankPage = totalPages;
-
-        const start = (bankPage - 1) * BANK_PER_PAGE;
-        const pageItems = list.slice(start, start + BANK_PER_PAGE);
-        const showAns = document.getElementById('bank-show-answers').checked;
-
-        document.getElementById('bank-count-label').textContent = `Tìm thấy ${list.length} câu hỏi`;
-        document.getElementById('bank-page-label').textContent = `Trang ${bankPage} / ${totalPages}`;
-
-        const container = document.getElementById('bank-list');
-        if (!pageItems.length) {
-          container.innerHTML = `<div class="p-8 text-center text-sm text-slate-500 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">Không tìm thấy câu hỏi phù hợp.</div>`;
-        } else {
-          let html = '';
-          pageItems.forEach(q => {
-            const isBm = state.bookmarks.includes(q.id);
+<!-- ... existing code ... -->
             html += `
               <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
-                <div class="flex items-center justify-between gap-2 mb-2.5">
-                  <span class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-bold text-xs">
-                    Câu ${q.id}
-                  </span>
-                  <button type="button" data-bm-id="${q.id}" class="bank-bm-btn text-xs font-semibold px-2.5 py-1 rounded-lg border border-amber-200 dark:border-amber-800/60 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300">
-                    ${isBm ? '★ Đã đánh dấu' : '☆ Đánh dấu'}
-                  </button>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-bold text-xs">
+                      Câu ${q.id}
+                    </span>
+                    ${q.isEdited ? `<span class="px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 text-[11px] font-bold">Đã sửa</span>` : ''}
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" data-quick-edit="${q.id}" class="quick-edit-btn text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-slate-700 dark:text-slate-300 transition">
+                      ✏️ Sửa câu này
+                    </button>
+                    <button type="button" data-bm-id="${q.id}" class="bank-bm-btn text-xs font-semibold px-2.5 py-1 rounded-lg border border-amber-200 dark:border-amber-800/60 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300">
+                      ${isBm ? '★ Đã đánh dấu' : '☆ Đánh dấu'}
+                    </button>
+                  </div>
                 </div>
-                ${q.hasImg ? imgBannerHtml() : ''}
+                ${renderQuestionMediaHtml(q, true)}
                 <div class="text-sm sm:text-base font-semibold mb-3.5 leading-relaxed">${escapeHtml(q.text)}</div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             `;
-            q.options.forEach((opt, i) => {
-              const isCorrect = i === q.correct;
-              const cls = showAns && isCorrect
-                ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-100 font-semibold'
-                : 'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30';
-              html += `
-                <div class="p-3 rounded-xl border text-sm flex items-start gap-2 ${cls}">
-                  <span class="font-bold">${LETTERS[i]}.</span>
-                  <span class="flex-1">${escapeHtml(opt)}</span>
-                </div>
-              `;
-            });
-            html += `</div></div>`;
-          });
+<!-- ... existing code ... -->
           container.innerHTML = html;
           renderMath(container);
+          bindMediaEvents(container);
 
           container.querySelectorAll('.bank-bm-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-              toggleBookmark(parseInt(btn.dataset.bmId, 10));
-              renderBank();
-            });
-          });
-        }
-
-        // Pagination buttons
-        const pag = document.getElementById('bank-pagination');
-        pag.innerHTML = '';
-        if (totalPages > 1) {
-          for (let p = 1; p <= totalPages; p++) {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.textContent = p;
-            btn.className = p === bankPage
-              ? 'w-9 h-9 rounded-xl bg-indigo-600 text-white font-bold text-xs shadow-sm'
-              : 'w-9 h-9 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-semibold text-xs hover:bg-slate-100 dark:hover:bg-slate-800';
-            btn.addEventListener('click', () => {
-              bankPage = p;
-              renderBank();
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            });
-            pag.appendChild(btn);
-          }
-        }
-      }
-
-      document.getElementById('bank-search').addEventListener('input', () => { bankPage = 1; renderBank(); });
-      document.getElementById('bank-filter').addEventListener('change', () => { bankPage = 1; renderBank(); });
-      document.getElementById('bank-show-answers').addEventListener('change', renderBank);
-
-      // ---------- 9. MISTAKES REVIEW MODE ----------
-      let mistakeIdx = 0;
-      let mistakeSessionAns = {}; // { [qId]: selectedIdx }
-
-      function renderMistakes() {
-        const emptyEl = document.getElementById('mistakes-empty');
-        const contEl = document.getElementById('mistakes-container');
-
-        if (!state.mistakes.length) {
-          emptyEl.classList.remove('hidden');
-          contEl.classList.add('hidden');
-          return;
-        }
-
-        emptyEl.classList.add('hidden');
-        contEl.classList.remove('hidden');
-
-        if (mistakeIdx >= state.mistakes.length) mistakeIdx = state.mistakes.length - 1;
-        if (mistakeIdx < 0) mistakeIdx = 0;
-
-        const qId = state.mistakes[mistakeIdx];
-        const q = QUESTIONS.find(x => x.id === qId);
-        const sel = mistakeSessionAns[qId];
-
-        document.getElementById('mistakes-counter').textContent = `Câu ${mistakeIdx + 1} / ${state.mistakes.length} câu sai`;
-
-        const card = document.getElementById('mistakes-card');
+<!-- ... existing code ... -->
         let html = `
           <div class="flex items-center justify-between mb-3">
             <span class="px-3 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 font-bold text-xs sm:text-sm">
               Câu ${q.id} (Cần ôn lại)
             </span>
           </div>
-          ${q.hasImg ? imgBannerHtml() : ''}
+          ${renderQuestionMediaHtml(q, true)}
           <div class="text-sm sm:text-base font-semibold mb-5 leading-relaxed">${escapeHtml(q.text)}</div>
           <div class="space-y-2.5">
         `;
-
-        q.options.forEach((opt, i) => {
-          let cls = 'border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/50 hover:border-indigo-400';
-          if (sel !== undefined) {
-            if (i === q.correct) cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40';
-            else if (i === sel) cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/40';
-          }
-          html += `
-            <button type="button" data-idx="${i}" class="mistake-opt-btn w-full text-left p-3.5 rounded-xl border-2 transition flex items-start gap-3 ${cls}">
-              <span class="font-bold text-sm">${LETTERS[i]}.</span>
-              <span class="text-sm sm:text-base flex-1">${escapeHtml(opt)}</span>
-            </button>
-          `;
-        });
-
+<!-- ... existing code ... -->
         html += `</div>`;
         card.innerHTML = html;
         renderMath(card);
+        bindMediaEvents(card);
 
         card.querySelectorAll('.mistake-opt-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const chosen = parseInt(btn.dataset.idx, 10);
-            mistakeSessionAns[qId] = chosen;
-            if (chosen === q.correct) {
-              // Remove from mistakes & update answered to correct
-              state.mistakes = state.mistakes.filter(id => id !== qId);
-              state.answered[qId] = { selected: chosen, isCorrect: true };
-              saveState();
-              updateStats();
-              delete mistakeSessionAns[qId];
-              setTimeout(renderMistakes, 550);
-            } else {
-              renderMistakes();
-            }
-          });
-        });
-      }
-
-      document.getElementById('btn-mistake-prev').addEventListener('click', () => {
-        if (mistakeIdx > 0) { mistakeIdx--; renderMistakes(); }
-      });
+<!-- ... existing code ... -->
       document.getElementById('btn-mistake-next').addEventListener('click', () => {
         if (mistakeIdx < state.mistakes.length - 1) { mistakeIdx++; renderMistakes(); }
       });
 
-      // ---------- 10. GLOBAL BUTTONS ----------
+      // ---------- 10. SETTINGS: QUESTION EDITOR, IMAGE UPLOAD & BACKUP/PUBLISH ----------
+      let currentEditId = null;
+      let editorFilter = 'all';
+      let editorDraft = { text: '', options: [], correct: 0, hasImg: false, image: '' };
+
+      function switchSettingsSubTab(sub) {
+        document.getElementById('settings-sub-editor').classList.toggle('hidden', sub !== 'editor');
+        document.getElementById('settings-sub-backup').classList.toggle('hidden', sub !== 'backup');
+        document.querySelectorAll('.settings-sub-btn').forEach(btn => {
+          const active = btn.dataset.settingsSub === sub;
+          btn.className = active
+            ? 'settings-sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white transition'
+            : 'settings-sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
+        });
+        if (sub === 'backup') updateBackupStats();
+      }
+
+      document.querySelectorAll('.settings-sub-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchSettingsSubTab(btn.dataset.settingsSub));
+      });
+
+      function renderEditorList() {
+        const kw = document.getElementById('editor-search').value.trim().toLowerCase();
+        const filtered = QUESTIONS.filter(q => {
+          if (editorFilter === 'img' && !q.hasImg && !q.image) return false;
+          if (editorFilter === 'edited' && !q.isEdited) return false;
+          if (kw) {
+            const matchId = String(q.id) === kw || (`câu ${q.id}`).includes(kw);
+            const matchText = q.text.toLowerCase().includes(kw);
+            if (!matchId && !matchText) return false;
+          }
+          return true;
+        });
+
+        document.getElementById('editor-list-count').textContent = `Hiển thị ${filtered.length} / ${QUESTIONS.length} câu`;
+        const listEl = document.getElementById('editor-question-list');
+        const frag = document.createDocumentFragment();
+
+        filtered.forEach(q => {
+          const isSelected = q.id === currentEditId;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `w-full text-left p-2.5 rounded-xl border text-xs transition flex items-start justify-between gap-2 ${
+            isSelected
+              ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-900 dark:text-indigo-100 font-bold'
+              : 'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 hover:border-indigo-300'
+          }`;
+          const previewText = q.text.length > 52 ? q.text.slice(0, 52) + '...' : q.text;
+          btn.innerHTML = `
+            <div class="min-w-0 flex-1">
+              <div class="font-bold text-indigo-600 dark:text-indigo-400">Câu ${q.id}</div>
+              <div class="truncate text-slate-600 dark:text-slate-300 mt-0.5">${escapeHtml(previewText)}</div>
+            </div>
+            <div class="flex flex-col items-end gap-1 shrink-0 text-[10px]">
+              ${q.image ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 font-bold">🖼️ Ảnh</span>' : (q.hasImg ? '<span class="px-1.5 py-0.5 rounded bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 font-bold">📊 Cần ảnh</span>' : '')}
+              ${q.isEdited ? '<span class="px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 font-bold">Đã sửa</span>' : ''}
+            </div>
+          `;
+          btn.addEventListener('click', () => selectEditorQuestion(q.id));
+          frag.appendChild(btn);
+        });
+
+        listEl.innerHTML = '';
+        listEl.appendChild(frag);
+      }
+
+      function selectEditorQuestion(qId) {
+        const q = QUESTIONS.find(x => x.id === qId);
+        if (!q) return;
+        currentEditId = q.id;
+        editorDraft = {
+          text: q.text,
+          options: q.options.slice(),
+          correct: q.correct,
+          hasImg: Boolean(q.hasImg),
+          image: q.image || '',
+        };
+
+        document.getElementById('ed-q-badge').textContent = `Câu ${q.id}`;
+        document.getElementById('ed-status-badge').classList.toggle('hidden', !q.isEdited);
+        document.getElementById('btn-ed-restore-one').classList.toggle('hidden', q.isCustomAdded);
+        document.getElementById('btn-ed-delete-custom').classList.toggle('hidden', !q.isCustomAdded);
+
+        document.getElementById('ed-q-text').value = editorDraft.text;
+        document.getElementById('ed-has-img').checked = editorDraft.hasImg;
+        document.getElementById('ed-img-url').value = editorDraft.image.startsWith('http') ? editorDraft.image : '';
+
+        renderEditorImageUI();
+        renderEditorOptionsUI();
+        renderEditorLivePreview();
+        renderEditorList();
+      }
+
+      function renderEditorImageUI() {
+        const emptyPrompt = document.getElementById('ed-img-empty-prompt');
+        const previewWrap = document.getElementById('ed-img-preview-wrap');
+        const previewImg = document.getElementById('ed-img-preview');
+
+        if (editorDraft.image) {
+          previewImg.src = editorDraft.image;
+          emptyPrompt.classList.add('hidden');
+          previewWrap.classList.remove('hidden');
+        } else {
+          previewImg.src = '';
+          emptyPrompt.classList.remove('hidden');
+          previewWrap.classList.add('hidden');
+        }
+      }
+
+      function renderEditorOptionsUI() {
+        const cont = document.getElementById('ed-options-container');
+        cont.innerHTML = '';
+        editorDraft.options.forEach((opt, idx) => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center gap-2';
+          row.innerHTML = `
+            <input type="radio" name="ed-correct-opt" value="${idx}" ${idx === editorDraft.correct ? 'checked' : ''}
+              title="Chọn làm đáp án đúng" class="w-4 h-4 text-emerald-600 focus:ring-emerald-500 cursor-pointer shrink-0" />
+            <span class="w-6 font-bold text-xs text-slate-600 dark:text-slate-300 shrink-0">${LETTERS[idx] || idx + 1}.</span>
+            <input type="text" data-opt-idx="${idx}" value="${escapeHtml(opt).replace(/"/g, '&quot;')}"
+              class="ed-opt-input flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button type="button" data-del-opt="${idx}" title="Xóa đáp án này"
+              class="ed-del-opt-btn p-2 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-xs font-bold ${editorDraft.options.length <= 2 ? 'opacity-30 pointer-events-none' : ''}">✕</button>
+          `;
+          cont.appendChild(row);
+        });
+
+        cont.querySelectorAll('input[name="ed-correct-opt"]').forEach(r => {
+          r.addEventListener('change', () => {
+            editorDraft.correct = parseInt(r.value, 10);
+            renderEditorLivePreview();
+          });
+        });
+        cont.querySelectorAll('.ed-opt-input').forEach(inp => {
+          inp.addEventListener('input', () => {
+            editorDraft.options[parseInt(inp.dataset.optIdx, 10)] = inp.value;
+            renderEditorLivePreview();
+          });
+        });
+        cont.querySelectorAll('.ed-del-opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (editorDraft.options.length <= 2) return;
+            const delIdx = parseInt(btn.dataset.delOpt, 10);
+            editorDraft.options.splice(delIdx, 1);
+            if (editorDraft.correct >= editorDraft.options.length) editorDraft.correct = 0;
+            else if (editorDraft.correct > delIdx) editorDraft.correct--;
+            renderEditorOptionsUI();
+            renderEditorLivePreview();
+          });
+        });
+      }
+
+      function renderEditorLivePreview() {
+        const preview = document.getElementById('ed-live-preview');
+        const fakeQ = { id: currentEditId, ...editorDraft };
+        let html = `
+          ${renderQuestionMediaHtml(fakeQ, false)}
+          <div class="text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
+            ${escapeHtml(editorDraft.text)}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+        `;
+        editorDraft.options.forEach((opt, i) => {
+          const isCorr = i === editorDraft.correct;
+          const cls = isCorr
+            ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 font-semibold'
+            : 'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30';
+          html += `
+            <div class="p-2.5 rounded-xl border text-sm flex items-start gap-2 ${cls}">
+              <span class="font-bold">${LETTERS[i] || i + 1}.</span>
+              <span class="flex-1">${escapeHtml(opt)}</span>
+            </div>
+          `;
+        });
+        html += `</div>`;
+        preview.innerHTML = html;
+        renderMath(preview);
+        bindMediaEvents(preview);
+      }
+
+      // Compress image with HTML5 Canvas (max width 1200px)
+      function compressImageFile(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => {
+              const MAX_W = 1200;
+              let w = img.width;
+              let h = img.height;
+              if (w > MAX_W) {
+                h = Math.round((h * MAX_W) / w);
+                w = MAX_W;
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+              const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+              resolve(dataUrl);
+            };
+            img.onerror = reject;
+            img.src = e.target.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function handleImageUploadFile(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          showToast('⚠️ Vui lòng chọn tệp hình ảnh hợp lệ (PNG, JPG, WEBP).');
+          return;
+        }
+        try {
+          const compressed = await compressImageFile(file);
+          editorDraft.image = compressed;
+          editorDraft.hasImg = true;
+          document.getElementById('ed-has-img').checked = true;
+          renderEditorImageUI();
+          renderEditorLivePreview();
+          showToast('✅ Đã tải & nén ảnh! Nhớ bấm "Lưu thay đổi".');
+        } catch (err) {
+          showToast('❌ Không thể xử lý ảnh này.');
+        }
+      }
+
+      // Editor events
+      document.getElementById('editor-search').addEventListener('input', renderEditorList);
+      document.querySelectorAll('.ed-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          editorFilter = btn.dataset.edFilter;
+          document.querySelectorAll('.ed-filter-btn').forEach(b => {
+            b.className = b === btn
+              ? 'ed-filter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white'
+              : 'ed-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+          });
+          renderEditorList();
+        });
+      });
+
+      document.getElementById('ed-q-text').addEventListener('input', (e) => {
+        editorDraft.text = e.target.value;
+        renderEditorLivePreview();
+      });
+      document.getElementById('ed-has-img').addEventListener('change', (e) => {
+        editorDraft.hasImg = e.target.checked;
+        renderEditorLivePreview();
+      });
+
+      // Quick LaTeX insert buttons
+      document.querySelectorAll('.latex-insert-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ta = document.getElementById('ed-q-text');
+          const snippet = btn.dataset.latex;
+          const start = ta.selectionStart || 0;
+          const end = ta.selectionEnd || 0;
+          ta.value = ta.value.slice(0, start) + snippet + ta.value.slice(end);
+          ta.focus();
+          ta.selectionStart = ta.selectionEnd = start + snippet.length;
+          editorDraft.text = ta.value;
+          renderEditorLivePreview();
+        });
+      });
+
+      // Image Dropzone, File input, URL, Paste Ctrl+V
+      const dropzone = document.getElementById('ed-img-dropzone');
+      const fileInput = document.getElementById('ed-img-file');
+      dropzone.addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        fileInput.click();
+      });
+      fileInput.addEventListener('change', () => {
+        if (fileInput.files && fileInput.files[0]) {
+          handleImageUploadFile(fileInput.files[0]);
+          fileInput.value = '';
+        }
+      });
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('border-indigo-500', 'bg-indigo-50/50', 'dark:bg-indigo-950/30');
+      });
+      dropzone.addEventListener('dragleave', () => {
+        dropzone.classList.remove('border-indigo-500', 'bg-indigo-50/50', 'dark:bg-indigo-950/30');
+      });
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('border-indigo-500', 'bg-indigo-50/50', 'dark:bg-indigo-950/30');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleImageUploadFile(e.dataTransfer.files[0]);
+        }
+      });
+      document.addEventListener('paste', (e) => {
+        if (currentTab !== 'settings') return;
+        if (document.getElementById('settings-sub-editor').classList.contains('hidden')) return;
+        const items = e.clipboardData?.items;
+        if (!items) return;
+        for (const item of items) {
+          if (item.type.startsWith('image/')) {
+            e.preventDefault();
+            handleImageUploadFile(item.getAsFile());
+            break;
+          }
+        }
+      });
+
+      document.getElementById('btn-ed-change-img').addEventListener('click', () => fileInput.click());
+      document.getElementById('btn-ed-remove-img').addEventListener('click', () => {
+        editorDraft.image = '';
+        document.getElementById('ed-img-url').value = '';
+        renderEditorImageUI();
+        renderEditorLivePreview();
+      });
+      document.getElementById('btn-ed-apply-url').addEventListener('click', () => {
+        const url = document.getElementById('ed-img-url').value.trim();
+        if (!url) return;
+        editorDraft.image = url;
+        editorDraft.hasImg = true;
+        document.getElementById('ed-has-img').checked = true;
+        renderEditorImageUI();
+        renderEditorLivePreview();
+        showToast('✅ Đã áp dụng URL ảnh! Nhớ bấm "Lưu thay đổi".');
+      });
+
+      document.getElementById('btn-ed-add-opt').addEventListener('click', () => {
+        if (editorDraft.options.length >= LETTERS.length) return;
+        editorDraft.options.push('');
+        renderEditorOptionsUI();
+        renderEditorLivePreview();
+      });
+
+      // Save current edited question
+      document.getElementById('btn-ed-save').addEventListener('click', async () => {
+        if (!currentEditId) return;
+        const isBase = BASE_QUESTIONS.some(bq => bq.id === currentEditId);
+        const payload = {
+          text: editorDraft.text.trim(),
+          options: editorDraft.options.map(o => o.trim()),
+          correct: editorDraft.correct,
+          hasImg: Boolean(editorDraft.hasImg),
+          image: editorDraft.image || '',
+        };
+
+        if (isBase) {
+          customData.overrides[currentEditId] = payload;
+        } else {
+          const idx = customData.added.findIndex(x => x.id === currentEditId);
+          if (idx >= 0) customData.added[idx] = { id: currentEditId, ...payload };
+        }
+
+        await saveCustomData();
+        selectEditorQuestion(currentEditId);
+        showToast(`✅ Đã lưu thay đổi cho Câu ${currentEditId}!`);
+      });
+
+      // Restore single base question
+      document.getElementById('btn-ed-restore-one').addEventListener('click', () => {
+        if (!currentEditId) return;
+        showModal(
+          `Khôi phục Câu ${currentEditId} về gốc?`,
+          'Nội dung câu hỏi, đáp án và ảnh tải lên của câu này sẽ quay về bản gốc ban đầu.',
+          async () => {
+            delete customData.overrides[currentEditId];
+            await saveCustomData();
+            selectEditorQuestion(currentEditId);
+            showToast(`↺ Đã khôi phục Câu ${currentEditId} về bản gốc.`);
+          }
+        );
+      });
+
+      // Delete custom added question
+      document.getElementById('btn-ed-delete-custom').addEventListener('click', () => {
+        if (!currentEditId) return;
+        showModal(
+          `Xóa Câu ${currentEditId}?`,
+          'Câu hỏi tự thêm này sẽ bị xóa khỏi ngân hàng câu hỏi.',
+          async () => {
+            customData.added = customData.added.filter(x => x.id !== currentEditId);
+            await saveCustomData();
+            selectEditorQuestion(QUESTIONS[0].id);
+            showToast('🗑️ Đã xóa câu hỏi tự thêm.');
+          }
+        );
+      });
+
+      // Add new question (219, 220...)
+      document.getElementById('btn-add-new-question').addEventListener('click', async () => {
+        const maxId = QUESTIONS.reduce((m, q) => Math.max(m, q.id), 218);
+        const newId = maxId + 1;
+        customData.added.push({
+          id: newId,
+          text: 'Nhập nội dung câu hỏi mới tại đây...',
+          options: ['Đáp án A', 'Đáp án B', 'Đáp án C', 'Đáp án D'],
+          correct: 0,
+          hasImg: false,
+          image: '',
+        });
+        await saveCustomData();
+        selectEditorQuestion(newId);
+        showToast(`✨ Đã tạo Câu ${newId}!`);
+      });
+
+      // Backup & Publish stats + actions
+      function updateBackupStats() {
+        const editedCount = Object.keys(customData.overrides).length + customData.added.length;
+        const imgCount = QUESTIONS.filter(q => Boolean(q.image)).length;
+        document.getElementById('backup-stat-total').textContent = QUESTIONS.length;
+        document.getElementById('backup-stat-edited').textContent = editedCount;
+        document.getElementById('backup-stat-images').textContent = imgCount;
+      }
+
+      function triggerDownload(filename, content, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      // Export JSON
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        const jsonStr = JSON.stringify(customData, null, 2);
+        triggerDownload('ltdk2_epu_custom_backup.json', jsonStr, 'application/json;charset=utf-8');
+        showToast('⬇️ Đã tải xuống file sao lưu JSON!');
+      });
+
+      // Import JSON
+      document.getElementById('input-import-json').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (!parsed || typeof parsed !== 'object') throw new Error('Invalid');
+            customData = {
+              overrides: parsed.overrides || {},
+              added: Array.isArray(parsed.added) ? parsed.added : [],
+            };
+            await saveCustomData();
+            renderEditorList();
+            showToast('✅ Đã nhập dữ liệu chỉnh sửa & hình ảnh thành công!');
+          } catch (err) {
+            showToast('❌ File JSON không hợp lệ.');
+          }
+          e.target.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      // Export updated index.html with embedded customData
+      document.getElementById('btn-export-html').addEventListener('click', () => {
+        try {
+          const cloneDoc = document.documentElement.cloneNode(true);
+          const embScript = cloneDoc.querySelector('#embedded-custom-data');
+          if (embScript) {
+            embScript.textContent = JSON.stringify(customData);
+          }
+          const fullHtml = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+          triggerDownload('index.html', fullHtml, 'text/html;charset=utf-8');
+          showToast('📦 Đã đóng gói file index.html! Hãy tải lên GitHub Pages.');
+        } catch (err) {
+          showToast('❌ Có lỗi khi đóng gói file HTML.');
+        }
+      });
+
+      // Restore all base questions
+      document.getElementById('btn-restore-all-base').addEventListener('click', () => {
+        showModal(
+          'Khôi phục toàn bộ đề gốc?',
+          'Mọi chỉnh sửa câu hỏi, câu tự thêm và hình ảnh đã tải lên sẽ bị xóa để quay về đúng 218 câu gốc ban đầu.',
+          async () => {
+            customData = { overrides: {}, added: [] };
+            await saveCustomData();
+            currentEditId = QUESTIONS[0]?.id || 1;
+            renderEditorList();
+            selectEditorQuestion(currentEditId);
+            showToast('↺ Đã khôi phục toàn bộ 218 câu gốc.');
+          }
+        );
+      });
+
+      // Clear history from Settings
+      document.getElementById('btn-clear-history-settings').addEventListener('click', () => {
+        document.getElementById('btn-reset').click();
+      });
+
+      // ---------- 11. GLOBAL BUTTONS ----------
       document.getElementById('btn-darkmode').addEventListener('click', () => {
         state.darkMode = !state.darkMode;
         saveState();
         applyTheme();
       });
-
-      document.getElementById('btn-reset').addEventListener('click', () => {
-        showModal(
-          'Xóa toàn bộ tiến trình?',
-          'Mọi lịch sử câu đã làm, câu làm sai và câu đánh dấu sẽ bị xóa vĩnh viễn. Bạn có chắc chắn không?',
-          () => {
-            state.answered = {};
-            state.mistakes = [];
-            state.bookmarks = [];
-            practiceRevealed = {};
-            mistakeSessionAns = {};
-            saveState();
-            updateStats();
-            switchTab(currentTab);
-          }
-        );
-      });
-
-      // ---------- 11. INITIALIZATION ----------
-      window.addEventListener('load', () => {
+<!-- ... existing code ... -->
+      // ---------- 12. INITIALIZATION ----------
+      window.addEventListener('load', async () => {
         loadState();
         applyTheme();
+        await loadCustomData();
         updateStats();
         switchTab('practice');
       });
